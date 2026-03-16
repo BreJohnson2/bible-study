@@ -2,8 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>World Changers App</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Rhemaly">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Rhemaly — God's Word Made Personal</title>
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* ══ WORLD CHANGERS — MOBILE-FIRST RESPONSIVE CSS ══ */
@@ -31,7 +34,7 @@ input,textarea{font-size:16px!important}
 /* HEADER */
 #hdr{height:52px;padding-top:var(--safe-t);background:white;display:flex;align-items:center;flex-shrink:0;border-bottom:1px solid var(--gray200);box-shadow:var(--sh);position:relative;z-index:50}
 .hbrand{display:flex;align-items:center;gap:8px;padding:0 12px;flex-shrink:0}
-.bico{width:32px;height:32px;border-radius:8px;background:var(--brand);display:flex;align-items:center;justify-content:center;color:white;font-size:16px;flex-shrink:0}
+.bico{width:36px;height:36px;border-radius:9px;object-fit:cover;flex-shrink:0}
 .bname{font-size:15px;font-weight:700;color:var(--gray900);white-space:nowrap;line-height:1.1}
 .btag{display:none;font-size:9px;font-weight:600;color:var(--blue);letter-spacing:.07em;text-transform:uppercase}
 .hnav{display:none;height:100%;align-items:flex-end;padding:0 6px;gap:1px}
@@ -94,6 +97,37 @@ input,textarea{font-size:16px!important}
 .tgbtn.dark.act{background:var(--gray800);color:white;border-color:var(--gray800)}
 .mrd-btn{font-size:11px;font-weight:500;padding:5px 10px;border-radius:16px;border:1.5px solid var(--gray200);background:white;cursor:pointer;color:var(--gray500);transition:all .12s;min-height:32px}
 .mrd-btn:active{background:var(--green10);border-color:var(--green);color:var(--green)}
+.desktop-only{display:none}
+.trans-pill{font-size:11px;font-weight:700;padding:5px 11px;border-radius:16px;border:1.5px solid var(--blue);background:var(--blue10);cursor:pointer;color:var(--blue);transition:all .12s;min-height:32px;letter-spacing:.03em}
+.trans-pill:active{background:var(--blue);color:white}
+/* Resources panel */
+.res-section{border-bottom:1px solid var(--gray100)}
+.res-section-hdr{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;cursor:pointer;background:white;transition:background .1s;min-height:48px;touch-action:manipulation}
+.res-section-hdr:active{background:var(--gray50)}
+.res-section-title{font-size:13px;font-weight:700;color:var(--gray800);display:flex;align-items:center;gap:8px}
+.res-section-chevron{font-size:14px;color:var(--gray400);transition:transform .2s;flex-shrink:0}
+.res-section-chevron.open{transform:rotate(90deg)}
+.res-section-body{display:none;padding:0 16px 14px;background:white}
+.res-section-body.open{display:block}
+.res-verse-ref{font-size:11px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px;padding:6px 10px;background:var(--blue10);border-radius:8px;display:inline-block}
+.xref-list{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.xref-item{display:flex;gap:10px;padding:8px 10px;border-radius:8px;border:1px solid var(--gray200);cursor:pointer;transition:all .1s;align-items:flex-start;background:white}
+.xref-item:active{background:var(--blue10);border-color:var(--blue)}
+.xref-ref{font-size:12px;font-weight:700;color:var(--blue);white-space:nowrap;flex-shrink:0;min-width:80px}
+.xref-text{font-size:12px;color:var(--gray600);line-height:1.4;font-family:'Lora',serif}
+.res-commentary-body{font-size:14px;line-height:1.7;color:var(--gray700);font-family:'Lora',serif}
+.res-commentary-source{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--gray400);margin-bottom:8px}
+.res-ai-btn{display:flex;align-items:center;gap:6px;width:100%;padding:10px 14px;border-radius:10px;border:1.5px solid var(--blue);background:var(--blue10);color:var(--blue);font-size:12px;font-weight:700;cursor:pointer;transition:all .12s;margin-bottom:6px}
+.res-ai-btn:active{background:var(--blue);color:white}
+.res-ai-loading{display:flex;align-items:center;gap:8px;padding:10px;color:var(--gray500);font-size:12px}
+.res-ai-result{font-size:13px;line-height:1.6;color:var(--gray700);font-family:'Lora',serif;background:var(--gray50);border-radius:8px;padding:12px;margin-top:4px}
+.greek-mini{padding:4px 0}
+.greek-mini-word{font-size:22px;font-family:'Lora',serif;color:var(--purple);font-weight:400;margin-bottom:2px}
+.greek-mini-meta{font-size:11px;color:var(--gray500);margin-bottom:6px}
+.greek-mini-def{font-size:13px;color:var(--gray700);line-height:1.5}
+.bn-plus{background:linear-gradient(135deg,#1d4ed8,#7c3aed)!important;color:white!important;border-radius:50%;width:46px;height:46px;margin:0 4px;position:relative;top:-6px;box-shadow:0 3px 12px rgba(37,99,235,.4)}
+.bn-plus .bn-ico{color:white!important;font-size:22px!important}
+.bn-plus .bn-lbl{color:white!important}
 #scripture{flex:1;overflow-y:auto;padding:18px 16px 120px;-webkit-overflow-scrolling:touch}
 .ch-hd{font-family:'Lora',serif;font-size:22px;color:var(--gray900);margin-bottom:5px}
 .ch-sum{font-size:13px;color:var(--gray500);font-style:italic;margin-bottom:16px;line-height:1.5;font-family:'Lora',serif}
@@ -286,6 +320,7 @@ input,textarea{font-size:16px!important}
   .hnav{display:flex}
   .new-sermon-btn{border-radius:22px;padding:7px 16px;font-size:12px;width:auto}
   .new-sermon-btn span.btn-label{display:inline}
+  .desktop-only{display:flex}
   .omni-box{width:200px}
   .omni-drop{position:absolute;top:calc(100%+5px);right:0;left:auto;width:300px;bottom:auto;border-radius:14px}
   #sidebar{position:relative;transform:none;box-shadow:none;width:210px;transition:width .2s}
@@ -433,28 +468,293 @@ input,textarea{font-size:16px!important}
 
 /* Word def chips on note cards */
 .word-def-chip{display:inline-flex;align-items:center;gap:4px;background:#f3e8ff;color:var(--purple);border:1px solid rgba(124,58,237,.2);border-radius:10px;padding:2px 8px;font-size:11px;font-weight:600;margin:2px}
+
+/* ── RESOURCES PANEL ── */
+.res-section{border:1.5px solid var(--gray200);border-radius:12px;margin-bottom:10px;overflow:hidden;background:white}
+.res-sec-hdr{width:100%;display:flex;align-items:center;justify-content:space-between;padding:11px 14px;background:white;border:none;cursor:pointer;font-size:13px;font-weight:600;color:var(--gray800);text-align:left;min-height:44px;touch-action:manipulation}
+.res-sec-hdr:hover{background:var(--gray50)}
+.res-toggle{font-size:11px;color:var(--gray400)}
+.res-sec-body{padding:12px 14px;border-top:1.5px solid var(--gray100)}
+.res-sec-body.collapsed{display:none}
+.res-empty{font-size:12px;color:var(--gray400);font-style:italic;padding:4px 0}
+.res-xref-item{padding:10px 12px;border-radius:10px;background:var(--blue10);margin-bottom:8px;cursor:pointer;border:1.5px solid transparent;transition:border-color .15s}
+.res-xref-item:hover{border-color:var(--blue)}
+.res-xref-ref{font-size:11px;font-weight:700;color:var(--blue);margin-bottom:3px}
+.res-xref-txt{font-family:'Lora',serif;font-size:13px;color:var(--gray700);line-height:1.5;font-style:italic}
+.res-ai-btn{display:flex;align-items:center;justify-content:center;gap:7px;padding:10px 16px;border-radius:20px;border:1.5px solid;cursor:pointer;font-size:13px;font-weight:600;width:100%;min-height:42px;touch-action:manipulation;transition:opacity .15s}
+.res-ai-btn:hover{opacity:.85}
+.res-ai-blue{background:var(--blue10);color:var(--blue);border-color:var(--blue)}
+.res-ai-purple{background:var(--purple10);color:var(--purple);border-color:var(--purple)}
+.res-ai-amber{background:var(--amber10);color:var(--amber);border-color:var(--amber)}
+.res-ai-green{background:var(--green10);color:var(--green);border-color:var(--green)}
+.res-ai-loading{font-size:12px;color:var(--gray500);font-style:italic;padding:8px 0}
+.res-ai-key-msg{font-size:12px;color:var(--amber);padding:8px 0}
+.res-ai-content{font-size:13px;color:var(--gray800);line-height:1.6}
+.res-refresh-btn{font-size:11px;color:var(--gray400);background:none;border:none;cursor:pointer;padding:6px 0;text-decoration:underline}
+.res-comm-block{padding:10px 12px;border-radius:10px;margin-bottom:8px}
+.res-comm-kingdom{background:#fef9ee;border-left:3px solid var(--amber)}
+.res-comm-context{background:var(--blue10);border-left:3px solid var(--blue)}
+.res-comm-heart{background:var(--purple10);border-left:3px solid var(--purple)}
+.res-comm-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;margin-bottom:5px}
+.res-comm-text{font-family:'Lora',serif;font-size:13px;line-height:1.65;color:var(--gray800)}
+.res-word-card{background:var(--gray50);border-radius:10px;padding:10px 12px;margin-bottom:8px;border:1.5px solid var(--gray200)}
+.res-word-title{font-size:14px;font-weight:700;color:var(--gray900);margin-bottom:4px}
+.res-word-orig{font-family:'Lora',serif;color:var(--purple);font-style:italic;font-size:13px;margin-left:6px}
+.res-word-meaning{font-size:12px;color:var(--gray700);line-height:1.5;margin-bottom:4px}
+.res-word-usage{font-size:11px;color:var(--gray500);font-style:italic}
+.res-timeline{display:flex;flex-direction:column;gap:10px}
+.res-timeline-item{display:flex;gap:10px;align-items:flex-start}
+.res-timeline-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;margin-top:4px}
+.res-timeline-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;margin-bottom:3px}
+.res-timeline-text{font-family:'Lora',serif;font-size:13px;color:var(--gray700);line-height:1.5}
+.res-book-overview{display:flex;flex-direction:column;gap:8px}
+.res-book-field{padding:8px 10px;background:var(--gray50);border-radius:8px}
+.res-book-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--gray500);margin-bottom:3px}
+.res-book-text{font-size:13px;color:var(--gray800);line-height:1.5}
+.res-gkchip{font-size:13px!important}
+
+/* ─ Action item checkboxes ─ */
+.action-item-row{display:flex;align-items:flex-start;gap:12px;padding:12px;border-radius:12px;margin-bottom:8px;cursor:pointer;transition:all .2s;touch-action:manipulation}
+.action-checkbox{width:22px;height:22px;border-radius:50%;border:2px solid var(--gray300);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;background:white;font-size:13px;font-weight:700;color:white}
+.action-checkbox.checked{background:var(--green);border-color:var(--green)}
+.action-done .action-text{text-decoration:line-through;opacity:0.6;color:var(--green)}
+.refl-q-block{margin-bottom:14px}
+.refl-q-text{font-size:13px;font-weight:600;color:var(--gray800);line-height:1.5}
+
+/* ═══ RHEMALY — SAFARI & IPHONE DEEP FIXES ═══ */
+
+/* Prevent ALL zoom on input focus (Safari) */
+input[type="text"],input[type="password"],input[type="date"],
+input[type="search"],input[type="email"],textarea,select{
+  font-size:16px!important;
+  -webkit-text-size-adjust:100%;
+}
+
+/* Prevent body scroll bounce / overscroll on iOS */
+body{
+  position:fixed;width:100%;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior:none;
+}
+
+/* All scrollable containers need -webkit-overflow-scrolling */
+#bklist,#scripture,.notes-list,.rp-pane.act,
+.sm-left,#sm-review-mode,.gkchips,.series-filter-bar,
+.sm-tabs,.sm-tab-bar{
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior:contain;
+}
+
+/* Safari flex height fix — children of flex must use min-height:0 */
+#main,#bible-panel,#right,#sm,#sm-writing-mode{
+  min-height:0;
+}
+.rp-pane.act{
+  min-height:0;
+  overflow-y:auto;
+}
+
+/* Fix 100vh on mobile Safari (address bar eats space) */
+#hdr{flex-shrink:0;position:sticky;top:0;z-index:50}
+#bottom-nav{flex-shrink:0;position:sticky;bottom:0;z-index:50}
+
+/* Safe area padding for notch + home bar */
+#hdr{padding-top:max(var(--safe-t), env(safe-area-inset-top,0px))}
+#bottom-nav{padding-bottom:max(var(--safe-b), env(safe-area-inset-bottom,0px))}
+#sm{padding-bottom:max(var(--safe-b), env(safe-area-inset-bottom,0px))}
+#smo{padding-bottom:0}
+
+/* Tap highlight removal everywhere */
+*{-webkit-tap-highlight-color:transparent;tap-highlight-color:transparent}
+button,a,[onclick]{cursor:pointer}
+
+/* Fix tap delay on iOS (300ms) */
+button,a,.bk-row,.vrow,.chbtn,.sc-card,.rpt,.htab,.typ-btn,.bn-btn,.tgbtn,.mrd-btn,
+.vabtn,.hlsw,.series-chip,.gkchip,.cb-xref-item,.od-item{
+  touch-action:manipulation;
+}
+
+/* Verse rows — bigger tap target on mobile */
+@media(max-width:640px){
+  .vrow{
+    padding:10px 6px;
+    min-height:44px;
+  }
+  .vt{
+    font-size:17px;
+    line-height:1.7;
+    padding-right:0;
+  }
+  /* Actions always visible on selected verse (no hover on mobile) */
+  .vrow.sel .va{
+    display:flex!important;
+    flex-wrap:wrap;
+    gap:6px;
+    margin-top:10px;
+    position:static;
+    transform:none;
+  }
+  .vabtn{
+    font-size:12px;
+    padding:7px 14px;
+    min-height:40px;
+    border-radius:20px;
+    flex:1;
+    text-align:center;
+  }
+
+  /* Notes write area — taller on mobile */
+  .write-ta{
+    min-height:140px;
+    font-size:16px!important;
+  }
+  .write-box:focus-within .write-ta{
+    min-height:180px;
+  }
+
+  /* Sermon modal adjustments */
+  #sm{
+    height:100%;
+    border-radius:16px 16px 0 0;
+    max-height:calc(100vh - env(safe-area-inset-top,20px) - 10px);
+  }
+  .sm-main-ta{
+    font-size:16px!important;
+    min-height:260px;
+    -webkit-overflow-scrolling:touch;
+  }
+  .sm-action-ta{
+    font-size:16px!important;
+  }
+  .smfi{
+    font-size:16px!important;
+    min-height:44px;
+  }
+  .sm-ti{
+    font-size:18px!important;
+  }
+  .sm-meta{
+    max-height:40vh;
+    overflow-y:auto;
+    -webkit-overflow-scrolling:touch;
+  }
+
+  /* Commentary cross-ref items — bigger tap target */
+  .cb-xref-item{
+    padding:10px 0;
+    min-height:52px;
+  }
+  .cb-ew-link{
+    padding:10px 16px;
+    font-size:13px;
+    min-height:44px;
+  }
+
+  /* Omnibox full-width dropdown on mobile */
+  .omni-drop{
+    left:8px!important;
+    right:8px!important;
+    width:auto!important;
+  }
+
+  /* Series filter chips */
+  .series-chip{
+    min-height:36px;
+    font-size:12px;
+    padding:7px 14px;
+  }
+
+  /* Bottom nav spacing for home bar */
+  #bottom-nav{
+    height:calc(var(--nav-h) + env(safe-area-inset-bottom,0px));
+    padding-bottom:env(safe-area-inset-bottom,0px);
+  }
+  .bn-btn{
+    height:var(--nav-h);
+  }
+  .bn-ico{
+    font-size:22px;
+  }
+  .bn-lbl{
+    font-size:10px;
+  }
+
+  /* Sidebar drawer — full height including safe area */
+  #sidebar{
+    padding-bottom:env(safe-area-inset-bottom,0px);
+  }
+
+  /* Word def popup — centered on mobile */
+  .word-def-popup{
+    position:fixed;
+    left:16px!important;
+    right:16px!important;
+    width:auto!important;
+    top:50%!important;
+    transform:translateY(-50%);
+    max-width:none;
+  }
+
+  /* Highlight picker — bottom sheet safe area */
+  .hlp{
+    padding-bottom:max(16px, env(safe-area-inset-bottom,16px));
+  }
+
+  /* Commentary panel on mobile */
+  .cb-body{
+    font-size:15px;
+    line-height:1.7;
+  }
+  .cb-xref-txt{
+    font-size:13px;
+  }
+
+  /* Greek panel chips */
+  .gkchip{
+    min-height:40px;
+    padding:7px 14px;
+  }
+
+  /* Verse quote box in notes */
+  .verse-quote-text{
+    font-size:15px;
+  }
+}
+
+/* ─ Safari-specific scroll momentum fix ─ */
+@supports(-webkit-overflow-scrolling:touch){
+  #scripture,.notes-list,.rp-pane.act,.sm-left,#sm-review-mode{
+    -webkit-overflow-scrolling:touch;
+  }
+}
+
+/* ─ Prevent landscape orientation weirdness ─ */
+@media(max-width:640px) and (orientation:landscape){
+  :root{--nav-h:52px}
+  #sm{max-height:100vh}
+  .sm-main-ta{min-height:120px}
+}
 </style>
 </head>
-<body style="display:flex;flex-direction:column;height:100vh">
+<body style="display:flex;flex-direction:column;height:100%;height:-webkit-fill-available">
 
 <!-- HEADER -->
 <div id="hdr">
   <div class="hbrand">
     <button onclick="toggleSidebar()" style="background:none;border:none;cursor:pointer;color:var(--gray400);font-size:18px;padding:4px 6px;border-radius:7px;min-height:36px;min-width:36px">&#9776;</button>
-    <div class="bico">&#9997;</div>
+    <img src="data:image/png;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAQABAADASIAAhEBAxEB/8QAHQABAAEFAQEBAAAAAAAAAAAAAAgDBAUGBwIJAf/EAF0QAQABAwICBAcKCAcNCAEEAwABAgMEBREGBxIhMUEIE1FhcYGRFCIyUnKSobGywRUjM0JTYrPRN3N0dYKiwhYXJCc0Q2Nlg5OU0uElNTZFVFVkoyYYREZWhMPx/8QAGwEBAAIDAQEAAAAAAAAAAAAAAAQFAgMGAQf/xABAEQEAAgECAQYMBgEEAgICAwAAAQIDBBEFEiExQXGBBhMyUWGRobHB0eHwFBUiMzRCIyRSYvEWolNjVHKCkrL/2gAMAwEAAhEDEQA/AJlAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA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j2qeyi3RFNMeqFZT8R4tk1n6Yjavm+a44dwjHov1zO9vP8gBUrcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB//Z" alt="Rhemaly" style="width:36px;height:36px;border-radius:9px;object-fit:cover;flex-shrink:0"/>
     <div>
-      <div class="bname">World Changers</div>
-      <div class="btag">Note takers change the world</div>
+      <div class="bname">Rhemaly</div>
+      <div class="btag">God's Word Made Personal</div>
     </div>
   </div>
   <div class="hnav">
     <button class="htab act" onclick="switchTab('notes',this)">&#9997; My Notes <span class="badge" id="nb-desk">0</span></button>
     <button class="htab" onclick="switchTab('sermon',this)">&#9751; Sermons</button>
-    <button class="htab" onclick="switchTab('commentary',this)">&#128218; Commentary</button>
-    <button class="htab" onclick="switchTab('greek',this)">&#945; Greek</button>
+    <button class="htab" onclick="switchTab('resources',this)">&#128218; Resources</button>
   </div>
   <div class="hright">
-    <button class="bible-toggle-btn" id="btoggle" onclick="toggleBible()">&#128214; Hide Bible</button>
+    <button class="bible-toggle-btn desktop-only" id="btoggle" onclick="toggleBible()">&#128214; Hide Bible</button>
     <div class="omni-wrap">
       <div class="omni-box">
         <span style="color:var(--gray400);font-size:13px">&#128269;</span>
@@ -462,8 +762,7 @@ input,textarea{font-size:16px!important}
       </div>
       <div class="omni-drop" id="odrop"></div>
     </div>
-    <button class="new-sermon-btn" onclick="openSM(null)">&#9997;<span class="btn-label">&nbsp;Sunday Notes</span></button>
-  </div>
+    </div>
 </div>
 
 <!-- MAIN -->
@@ -484,16 +783,12 @@ input,textarea{font-size:16px!important}
   <div id="bible-panel">
     <div class="sc-bar">
       <span class="sc-ref lora" id="sc-ref">John 3</span>
-      <div class="tg" id="trans-tg">
-        <button class="tgbtn act" onclick="setTrans('WEB',this)">WEB</button>
-        <button class="tgbtn" onclick="setTrans('KJV',this)">KJV</button>
-      </div>
       <div class="tg" id="view-tg">
         <button class="tgbtn dark act" onclick="setView('reading',this)">Reading</button>
         <button class="tgbtn dark" onclick="setView('parallel',this)">Parallel</button>
         <button class="tgbtn dark" onclick="setView('interlinear',this)">Interlinear</button>
       </div>
-      <button class="mrd-btn" onclick="markRead()">&#10003; Read</button>
+      <button class="trans-pill" id="trans-pill" onclick="cycleTrans()">WEB</button>
     </div>
     <div id="scripture"></div>
   </div>
@@ -502,22 +797,18 @@ input,textarea{font-size:16px!important}
     <div class="rp-tabs">
       <button class="rpt act" id="rpt-notes" onclick="switchRPTab('notes',this)">&#9997; Notes</button>
       <button class="rpt" id="rpt-sermon" onclick="switchRPTab('sermon',this)">&#9751; Sermons</button>
-      <button class="rpt" id="rpt-commentary" onclick="switchRPTab('commentary',this)">&#128218;</button>
-      <button class="rpt" id="rpt-greek" onclick="switchRPTab('greek',this)">&#945;</button>
+      <button class="rpt" id="rpt-resources" onclick="switchRPTab('resources',this)">&#128218; Resources</button>
     </div>
     <div class="rp-pane act" id="rp-notes"></div>
     <div class="rp-pane" id="rp-sermon"></div>
     <div class="rp-pane" id="rp-commentary"></div>
     <div class="rp-pane" id="rp-greek"></div>
+    <div class="rp-pane" id="rp-resources"></div>
   </div>
 </div>
 
 <!-- BOTTOM NAV (mobile only) -->
 <div id="bottom-nav">
-  <button class="bn-btn" id="bn-bible" onclick="mobileShowBible()">
-    <span class="bn-ico">&#128214;</span>
-    <span class="bn-lbl">Bible</span>
-  </button>
   <button class="bn-btn act" id="bn-notes" onclick="mobileShowPanel('notes')">
     <span class="bn-ico">&#9997;</span>
     <span class="bn-lbl">Notes</span>
@@ -527,13 +818,17 @@ input,textarea{font-size:16px!important}
     <span class="bn-ico">&#9751;</span>
     <span class="bn-lbl">Sermons</span>
   </button>
-  <button class="bn-btn" id="bn-more" onclick="mobileShowPanel('commentary')">
-    <span class="bn-ico">&#128218;</span>
-    <span class="bn-lbl">More</span>
+  <button class="bn-btn bn-plus" onclick="openSM(null)">
+    <span class="bn-ico" style="font-size:26px">&#43;</span>
+    <span class="bn-lbl">New</span>
   </button>
-  <button class="bn-btn" onclick="openSM(null)" style="background:none">
-    <span class="bn-ico" style="font-size:28px;color:var(--blue)">&#43;</span>
-    <span class="bn-lbl" style="color:var(--blue);font-weight:700">Sermon</span>
+  <button class="bn-btn" id="bn-resources" onclick="mobileShowPanel('resources')">
+    <span class="bn-ico">&#128218;</span>
+    <span class="bn-lbl">Resources</span>
+  </button>
+  <button class="bn-btn" id="bn-bible" onclick="mobileShowBible()">
+    <span class="bn-ico">&#128214;</span>
+    <span class="bn-lbl">Bible</span>
   </button>
 </div>
 
@@ -546,7 +841,7 @@ input,textarea{font-size:16px!important}
     <button onclick="exportData()" style="font-size:10px;font-weight:600;color:var(--blue);background:none;border:none;cursor:pointer;padding:0 4px" title="Download backup of all notes">⬇ Export</button>
     <label style="font-size:10px;font-weight:600;color:var(--blue);cursor:pointer;padding:0 4px" title="Restore from backup file">⬆ Import<input type="file" accept=".json" onchange="importData(this.files[0])" style="display:none"/></label>
     <button onclick="clearAllData()" style="font-size:10px;font-weight:600;color:var(--gray400);background:none;border:none;cursor:pointer;padding:0 4px" title="Clear all saved data">🗑</button>
-    <span class="si" style="color:var(--gray300)">World Changers &mdash; Note takers change the world</span>
+    <span class="si" style="color:var(--gray300)">Rhemaly &mdash; God's Word Made Personal</span>
   </div>
 </div>
 
@@ -568,7 +863,7 @@ input,textarea{font-size:16px!important}
   <div class="sm-hdr">
     <span class="sm-ico">&#9997;</span>
     <div class="sm-ttl-wrap">
-      <div class="sm-sup">World Changers &mdash; Sermon Notes</div>
+      <div class="sm-sup">Rhemaly &mdash; Sermon Notes</div>
       <input class="sm-ti" id="sm-title" placeholder="Sermon title&#x2026;"/>
     </div>
     <div class="sm-hdr-btns">
@@ -710,14 +1005,91 @@ const RL = {
 function isRL(b,c,v){const r=RL[b];if(!r)return false;const x=r[c];return x?v>=x[0]&&v<=x[1]:false}
 
 // ── CROSS REFS ──
+// ── CROSS-REFERENCES (Treasury of Scripture Knowledge style) ──
+// Format: "Book-Ch-V": [{ref, txt}]
 const XREFS={
-  "John-3-3":{ref:"Ezek 36:26",txt:'"I will give you a new heart and put a new spirit in you."'},
-  "John-3-16":{ref:"Rom 5:8",txt:'"While we were still sinners, Christ died for us."'},
-  "John-3-17":{ref:"John 12:47",txt:'"I did not come to judge the world, but to save the world."'},
-  "John-14-6":{ref:"Acts 4:12",txt:'"Salvation is found in no one else, for there is no other name."'},
-  "Romans-8-1":{ref:"John 3:18",txt:'"Whoever believes in him is not condemned."'},
-  "Romans-8-28":{ref:"Gen 50:20",txt:'"You intended to harm me, but God intended it for good."'},
-  "Hebrews-11-1":{ref:"Rom 10:17",txt:'"Faith comes from hearing, and hearing through the word of Christ."'},
+  // MATTHEW
+  "Matthew-5-3":[{ref:"Luke 6:20",txt:"Blessed are you who are poor, for yours is the kingdom of God."},{ref:"Isaiah 57:15",txt:"I live in a high and holy place, but also with the one who is contrite and lowly."}],
+  "Matthew-5-8":[{ref:"Psalm 24:4",txt:"He who has clean hands and a pure heart — he will receive blessing from God."},{ref:"1 John 3:2",txt:"We shall see him as he is."}],
+  "Matthew-6-9":[{ref:"Luke 11:2",txt:"When you pray, say: Father, hallowed be your name."},{ref:"John 17:11",txt:"Holy Father, keep them in your name."}],
+  "Matthew-6-33":[{ref:"Psalm 37:4",txt:"Delight yourself in the Lord, and he will give you the desires of your heart."},{ref:"Luke 12:31",txt:"Seek his kingdom, and these things will be added to you."}],
+  "Matthew-11-28":[{ref:"Isaiah 55:1",txt:"Come, everyone who thirsts, come to the waters."},{ref:"John 7:37",txt:"If anyone thirsts, let him come to me and drink."}],
+  "Matthew-16-16":[{ref:"John 6:69",txt:"We have believed, and have come to know, that you are the Holy One of God."},{ref:"1 John 4:15",txt:"Whoever confesses that Jesus is the Son of God — God abides in him."}],
+  "Matthew-28-19":[{ref:"Mark 16:15",txt:"Go into all the world and proclaim the gospel to the whole creation."},{ref:"Acts 1:8",txt:"You will be my witnesses in Jerusalem, Judea, Samaria, and to the ends of the earth."}],
+  // JOHN
+  "John-1-1":[{ref:"Genesis 1:1",txt:"In the beginning, God created the heavens and the earth."},{ref:"Colossians 1:17",txt:"He is before all things, and in him all things hold together."},{ref:"1 John 1:1",txt:"That which was from the beginning — the Word of life."}],
+  "John-1-14":[{ref:"Colossians 2:9",txt:"In him the whole fullness of deity dwells bodily."},{ref:"Isaiah 9:6",txt:"To us a son is given — Wonderful Counselor, Mighty God."}],
+  "John-3-3":[{ref:"Ezekiel 36:26",txt:"I will give you a new heart and put a new spirit in you."},{ref:"1 Peter 1:23",txt:"You have been born again — not of perishable seed but of imperishable."}],
+  "John-3-16":[{ref:"Romans 5:8",txt:"While we were still sinners, Christ died for us."},{ref:"1 John 4:9",txt:"God sent his only Son into the world, so that we might live through him."},{ref:"Isaiah 53:6",txt:"The Lord has laid on him the iniquity of us all."}],
+  "John-3-17":[{ref:"John 12:47",txt:"I did not come to judge the world but to save the world."},{ref:"Luke 19:10",txt:"The Son of Man came to seek and to save the lost."}],
+  "John-3-36":[{ref:"John 5:24",txt:"Whoever hears my word and believes him who sent me has eternal life."},{ref:"1 John 5:12",txt:"Whoever has the Son has life."}],
+  "John-10-10":[{ref:"John 17:3",txt:"This is eternal life — that they know you, the only true God."},{ref:"Psalm 16:11",txt:"In your presence there is fullness of joy."}],
+  "John-11-25":[{ref:"John 6:40",txt:"Everyone who looks to the Son and believes in him shall have eternal life."},{ref:"Romans 6:5",txt:"If we have been united with him in a death like his, we shall be in a resurrection like his."}],
+  "John-14-6":[{ref:"Acts 4:12",txt:"There is no other name under heaven given to men by which we must be saved."},{ref:"1 Timothy 2:5",txt:"There is one God and one mediator — Christ Jesus."}],
+  "John-14-27":[{ref:"Philippians 4:7",txt:"The peace of God which surpasses all understanding will guard your hearts."},{ref:"Isaiah 26:3",txt:"You keep him in perfect peace whose mind is stayed on you."}],
+  "John-15-5":[{ref:"Philippians 4:13",txt:"I can do all things through him who strengthens me."},{ref:"2 Corinthians 12:9",txt:"My grace is sufficient for you; my power is made perfect in weakness."}],
+  "John-16-33":[{ref:"Romans 8:37",txt:"In all these things we are more than conquerors through him who loved us."},{ref:"1 John 5:4",txt:"Everyone born of God overcomes the world."}],
+  // ACTS
+  "Acts-1-8":[{ref:"Matthew 28:19",txt:"Go and make disciples of all nations."},{ref:"Luke 24:49",txt:"I am sending the promise of my Father upon you — stay until you are clothed with power."}],
+  "Acts-2-38":[{ref:"Romans 10:9",txt:"If you confess with your mouth that Jesus is Lord and believe — you will be saved."},{ref:"Acts 3:19",txt:"Repent and turn back, that your sins may be blotted out."}],
+  // ROMANS
+  "Romans-1-16":[{ref:"1 Corinthians 1:18",txt:"The word of the cross is the power of God to us who are being saved."},{ref:"Mark 8:38",txt:"Whoever is ashamed of me — the Son of Man will be ashamed of him."}],
+  "Romans-3-23":[{ref:"1 Kings 8:46",txt:"There is no one who does not sin."},{ref:"Isaiah 53:6",txt:"All we like sheep have gone astray."}],
+  "Romans-5-8":[{ref:"John 15:13",txt:"Greater love has no one than this: to lay down one's life for his friends."},{ref:"1 John 4:10",txt:"Not that we loved God but that he loved us and sent his Son as an atoning sacrifice."}],
+  "Romans-6-23":[{ref:"Ezekiel 18:4",txt:"The soul who sins shall die."},{ref:"John 3:16",txt:"Whoever believes in him shall not perish but have eternal life."}],
+  "Romans-8-1":[{ref:"John 3:18",txt:"Whoever believes in him is not condemned."},{ref:"John 5:24",txt:"Whoever hears my word has crossed over from death to life."}],
+  "Romans-8-28":[{ref:"Genesis 50:20",txt:"You intended to harm me, but God intended it for good."},{ref:"Psalm 119:75",txt:"In faithfulness you have afflicted me."}],
+  "Romans-8-37":[{ref:"John 16:33",txt:"In me you may have peace — I have overcome the world."},{ref:"2 Corinthians 2:14",txt:"Thanks be to God who always leads us in triumphal procession in Christ."}],
+  "Romans-8-38":[{ref:"Psalm 139:7",txt:"Where shall I flee from your Spirit?"},{ref:"Hebrews 13:5",txt:"I will never leave you nor forsake you."}],
+  "Romans-10-9":[{ref:"Acts 2:38",txt:"Repent and be baptized — you will receive the gift of the Holy Spirit."},{ref:"1 John 4:15",txt:"Whoever confesses that Jesus is the Son of God — God abides in him."}],
+  "Romans-12-1":[{ref:"1 Peter 2:5",txt:"You are a holy priesthood, to offer spiritual sacrifices acceptable to God."},{ref:"Hebrews 13:15",txt:"Through him let us continually offer up a sacrifice of praise to God."}],
+  "Romans-12-2":[{ref:"Ephesians 4:23",txt:"Be renewed in the spirit of your minds."},{ref:"Colossians 3:10",txt:"Put on the new self, which is being renewed in knowledge after the image of its creator."}],
+  // 1 CORINTHIANS
+  "1 Corinthians-13-4":[{ref:"Colossians 3:14",txt:"Put on love, which binds everything together in perfect harmony."},{ref:"1 John 4:8",txt:"Anyone who does not love does not know God, because God is love."}],
+  "1 Corinthians-13-13":[{ref:"Romans 5:5",txt:"Hope does not put us to shame, because God's love has been poured into our hearts."},{ref:"Hebrews 11:1",txt:"Now faith is the assurance of things hoped for."}],
+  "1 Corinthians-15-55":[{ref:"Isaiah 25:8",txt:"He will swallow up death forever."},{ref:"Hosea 13:14",txt:"O Death, where are your plagues? O Sheol, where is your sting?"}],
+  // 2 CORINTHIANS
+  "2 Corinthians-5-17":[{ref:"Galatians 6:15",txt:"Neither circumcision nor uncircumcision counts for anything, but a new creation."},{ref:"Isaiah 43:18",txt:"Remember not the former things — I am doing a new thing."}],
+  "2 Corinthians-5-21":[{ref:"Isaiah 53:9",txt:"He had done no violence, and there was no deceit in his mouth."},{ref:"1 Peter 2:24",txt:"He himself bore our sins in his body on the tree."}],
+  "2 Corinthians-12-9":[{ref:"Philippians 4:13",txt:"I can do all things through him who strengthens me."},{ref:"Psalm 73:26",txt:"My flesh and my heart may fail, but God is the strength of my heart."}],
+  // GALATIANS
+  "Galatians-2-20":[{ref:"Romans 6:6",txt:"Our old self was crucified with him so that the body of sin might be destroyed."},{ref:"Colossians 3:3",txt:"For you have died, and your life is hidden with Christ in God."}],
+  "Galatians-5-22":[{ref:"Ephesians 5:9",txt:"The fruit of light is found in all that is good and right and true."},{ref:"Colossians 3:12",txt:"Put on then — compassion, kindness, humility, meekness, and patience."}],
+  // EPHESIANS
+  "Ephesians-2-8":[{ref:"Romans 3:24",txt:"Justified by his grace as a gift, through the redemption that is in Christ Jesus."},{ref:"Titus 3:5",txt:"He saved us — not because of works done by us in righteousness."}],
+  "Ephesians-2-10":[{ref:"Titus 2:14",txt:"A people for his own possession who are zealous for good works."},{ref:"Colossians 1:10",txt:"Walk in a manner worthy of the Lord, bearing fruit in every good work."}],
+  "Ephesians-3-20":[{ref:"Romans 4:21",txt:"Fully convinced that God was able to do what he had promised."},{ref:"Luke 1:37",txt:"Nothing will be impossible with God."}],
+  "Ephesians-6-11":[{ref:"Romans 13:12",txt:"Put on the armor of light."},{ref:"1 Thessalonians 5:8",txt:"Putting on the breastplate of faith and love, and for a helmet the hope of salvation."}],
+  // PHILIPPIANS
+  "Philippians-4-6":[{ref:"1 Peter 5:7",txt:"Cast all your anxieties on him, because he cares for you."},{ref:"Matthew 6:25",txt:"Do not be anxious about your life."}],
+  "Philippians-4-7":[{ref:"John 14:27",txt:"Peace I leave with you — not as the world gives."},{ref:"Isaiah 26:3",txt:"You keep him in perfect peace whose mind is stayed on you."}],
+  "Philippians-4-13":[{ref:"2 Corinthians 12:9",txt:"My power is made perfect in weakness."},{ref:"John 15:5",txt:"Apart from me you can do nothing."}],
+  // COLOSSIANS
+  "Colossians-1-15":[{ref:"Hebrews 1:3",txt:"He is the radiance of the glory of God and the exact imprint of his nature."},{ref:"John 1:14",txt:"The Word became flesh and dwelt among us."}],
+  "Colossians-3-2":[{ref:"Philippians 4:8",txt:"Think about whatever is true, whatever is honorable, whatever is just."},{ref:"Romans 12:2",txt:"Be transformed by the renewal of your mind."}],
+  // 1 THESSALONIANS
+  "1 Thessalonians-4-17":[{ref:"John 14:3",txt:"I will come again and will take you to myself, that where I am you may be also."},{ref:"1 Corinthians 15:52",txt:"The trumpet will sound, and the dead will be raised imperishable."}],
+  "1 Thessalonians-5-16":[{ref:"Psalm 118:24",txt:"This is the day the Lord has made — let us rejoice."},{ref:"Habakkuk 3:18",txt:"I will rejoice in the God of my salvation."}],
+  // HEBREWS
+  "Hebrews-4-12":[{ref:"Isaiah 55:11",txt:"My word that goes out from my mouth shall not return to me empty."},{ref:"Revelation 1:16",txt:"From his mouth came a sharp two-edged sword."}],
+  "Hebrews-4-16":[{ref:"Ephesians 3:12",txt:"In him we have boldness and access with confidence through our faith."},{ref:"Romans 5:2",txt:"We have obtained access by faith into this grace in which we stand."}],
+  "Hebrews-11-1":[{ref:"Romans 10:17",txt:"Faith comes from hearing, and hearing through the word of Christ."},{ref:"John 20:29",txt:"Blessed are those who have not seen and yet have believed."}],
+  "Hebrews-11-6":[{ref:"Mark 11:22",txt:"Have faith in God."},{ref:"James 1:6",txt:"Ask in faith, with no doubting."}],
+  "Hebrews-12-1":[{ref:"1 Corinthians 9:24",txt:"Run that you may obtain the prize."},{ref:"Philippians 3:14",txt:"I press on toward the goal for the prize of the upward call of God."}],
+  "Hebrews-13-8":[{ref:"Malachi 3:6",txt:"I the Lord do not change."},{ref:"Psalm 102:27",txt:"You are the same, and your years have no end."}],
+  // JAMES
+  "James-1-2":[{ref:"Romans 5:3",txt:"We rejoice in our sufferings, knowing that suffering produces endurance."},{ref:"1 Peter 1:6",txt:"In this you rejoice, though now for a little while you may have to suffer."}],
+  "James-1-17":[{ref:"John 3:27",txt:"A person cannot receive even one thing unless it is given him from heaven."},{ref:"Matthew 7:11",txt:"How much more will your Father give good things to those who ask him!"}],
+  // 1 PETER
+  "1 Peter-1-3":[{ref:"John 3:3",txt:"Unless one is born again he cannot see the kingdom of God."},{ref:"Titus 3:5",txt:"He saved us through the washing of regeneration and renewing of the Holy Spirit."}],
+  "1 Peter-5-7":[{ref:"Psalm 55:22",txt:"Cast your burden on the Lord, and he will sustain you."},{ref:"Matthew 11:28",txt:"Come to me, all who labor and are heavy laden, and I will give you rest."}],
+  // 1 JOHN
+  "1 John-1-9":[{ref:"Psalm 32:5",txt:"I acknowledged my sin to you — and you forgave the iniquity of my sin."},{ref:"Proverbs 28:13",txt:"Whoever confesses and forsakes his sins will obtain mercy."}],
+  "1 John-4-8":[{ref:"Romans 5:8",txt:"God demonstrates his love for us in this: while we were still sinners, Christ died for us."},{ref:"John 3:16",txt:"For God so loved the world that he gave his only Son."}],
+  "1 John-4-18":[{ref:"Romans 8:15",txt:"You did not receive the spirit of slavery to fall back into fear."},{ref:"2 Timothy 1:7",txt:"God gave us a spirit not of fear but of power and love and self-control."}],
+  // REVELATION
+  "Revelation-3-20":[{ref:"John 10:9",txt:"I am the door. If anyone enters by me, he will be saved."},{ref:"Song of Solomon 5:2",txt:"Open to me, my sister, my love, my dove — for my head is wet with dew."}],
+  "Revelation-21-4":[{ref:"Isaiah 25:8",txt:"He will swallow up death forever."},{ref:"Psalm 30:5",txt:"Weeping may tarry for the night, but joy comes with the morning."}],
 };
 
 // ── CHAPTER SUMMARIES ──
@@ -749,6 +1121,83 @@ const COMM={
 "Hebrews-11-1":[{src:"Enduring Word · Hebrews 11:1",body:"Faith defined: the substance (ὑπόστασις — a legal 'title deed') of things hoped for. Not wishful thinking — faith is the present, legal possession of future promised realities. The evidence (ἔλεγχος — legal proof) of things not seen.",ext:"The author illustrates faith through Abel, Enoch, Noah, and Abraham. The consistent pattern: they acted on God's word before seeing its fulfillment. That is the life of faith.",ewLink:"https://enduringword.com/bible-commentary/hebrews-11/",xrefs:[{ref:"Romans 10:17",txt:"Faith comes from hearing, and hearing through the word of Christ."},{ref:"2 Corinthians 5:7",txt:"We walk by faith, not by sight."}]}],
 "Philippians-4-6":[{src:"Enduring Word · Philippians 4:6",body:"Be anxious for nothing — the Greek μηδὲν means absolutely nothing is excluded. But in everything by prayer — the antidote to anxiety is not willpower but prayer. With thanksgiving — gratitude reorients the heart from lack to abundance.",ewLink:"https://enduringword.com/bible-commentary/philippians-4/",xrefs:[{ref:"Matthew 6:25",txt:"Do not be anxious about your life."},{ref:"1 Peter 5:7",txt:"Cast all your anxieties on him, because he cares for you."}]}],
 "Philippians-4-13":[{src:"Enduring Word · Philippians 4:13",body:"In context, Paul is talking about contentment in all circumstances — not accomplishing anything desired. The strength is for endurance through abundance and need alike.",ext:"This verse is often taken out of context to mean unlimited achievement. Paul's actual point is more profound: through Christ, you can be at peace in any circumstance. That is harder and more valuable than external success.",ewLink:"https://enduringword.com/bible-commentary/philippians-4/",xrefs:[{ref:"2 Corinthians 12:9",txt:"My grace is sufficient for you, for my power is made perfect in weakness."}]}],
+
+"Matthew-5-4":[{src:"Enduring Word · Matthew 5:4",body:"Blessed are those who mourn — grieving over sin, suffering, and the broken state of the world. God's comfort is not escape from grief but his presence within it. The same word is used for deep bereavement — this is not mild sadness.",ewLink:"https://enduringword.com/bible-commentary/matthew-5/",xrefs:[{ref:"Isaiah 61:2",txt:"To comfort all who mourn."},{ref:"2 Corinthians 1:3",txt:"The Father of mercies and God of all comfort."}]}],
+"Matthew-5-5":[{src:"Enduring Word · Matthew 5:5",body:"The meek are not the weak — meekness is power under control. Moses was called the meekest man on earth yet confronted Pharaoh. Meekness is strength yielded to God. They inherit the earth — a reversal of the world's value system.",ewLink:"https://enduringword.com/bible-commentary/matthew-5/",xrefs:[{ref:"Psalm 37:11",txt:"The meek shall inherit the land."},{ref:"Numbers 12:3",txt:"Moses was very meek, more than all people on the face of the earth."}]}],
+"Matthew-5-6":[{src:"Enduring Word · Matthew 5:6",body:"Hunger and thirst for righteousness — not casual desire but the physical desperation that drives a person to food and water. Those who bring this urgency to righteousness will be fully satisfied. God promises satisfaction, not just comfort.",ewLink:"https://enduringword.com/bible-commentary/matthew-5/",xrefs:[{ref:"Psalm 107:9",txt:"He satisfies the longing soul and fills the hungry soul with good things."},{ref:"John 6:35",txt:"I am the bread of life; whoever comes to me shall not hunger."}]}],
+"Matthew-5-7":[{src:"Enduring Word · Matthew 5:7",body:"Blessed are the merciful — mercy received from God must flow outward to others. The standard of mercy we give becomes the standard we receive. This is not earning mercy but the evidence of having truly received it.",ewLink:"https://enduringword.com/bible-commentary/matthew-5/",xrefs:[{ref:"James 2:13",txt:"Mercy triumphs over judgment."},{ref:"Luke 6:36",txt:"Be merciful, even as your Father is merciful."}]}],
+"Matthew-5-8":[{src:"Enduring Word · Matthew 5:8",body:"Pure in heart — not sinless perfection but singleness of heart toward God. Not divided loyalties. The promise is stunning: they will see God. This is the beatific vision, reserved for those whose inner life is undivided.",ewLink:"https://enduringword.com/bible-commentary/matthew-5/",xrefs:[{ref:"Psalm 24:3-4",txt:"Who shall stand in his holy place? He who has clean hands and a pure heart."},{ref:"Hebrews 12:14",txt:"Without holiness no one will see the Lord."}]}],
+"Matthew-5-9":[{src:"Enduring Word · Matthew 5:9",body:"Peacemakers — not peacekeepers who avoid conflict, but those who actively pursue reconciliation. The word is eirēnopoioi — makers of peace. They shall be called sons of God, sharing the character of the Father who reconciles through the cross.",ewLink:"https://enduringword.com/bible-commentary/matthew-5/",xrefs:[{ref:"Romans 12:18",txt:"If possible, so far as it depends on you, live peaceably with all."},{ref:"Ephesians 2:14",txt:"He himself is our peace, who has made us both one."}]}],
+"Matthew-6-9":[{src:"Enduring Word · Matthew 6:9",body:"Our Father — not my Father privately but ours collectively. Jesus teaches corporate prayer. In heaven — infinite distance met by intimate relationship. Hallowed be your name — the first petition is not for us but for God's honor.",ewLink:"https://enduringword.com/bible-commentary/matthew-6/",xrefs:[{ref:"Luke 11:2",txt:"When you pray, say: Father, hallowed be your name."},{ref:"Romans 8:15",txt:"You received the Spirit of adoption as sons, by whom we cry, Abba! Father!"}]}],
+"Matthew-6-10":[{src:"Enduring Word · Matthew 6:10",body:"Your kingdom come — a prayer for the full arrival of God's reign. Your will be done on earth as in heaven — heaven is the template. The prayer is not resignation but active alignment with God's purposes.",ewLink:"https://enduringword.com/bible-commentary/matthew-6/",xrefs:[{ref:"Revelation 11:15",txt:"The kingdom of the world has become the kingdom of our Lord."},{ref:"John 17:17",txt:"Sanctify them in the truth; your word is truth."}]}],
+"Matthew-6-33":[{src:"Enduring Word · Matthew 6:33",body:"Seek first the kingdom of God — the priority is everything. All other things are secondary and will be added by God. This is not a formula for prosperity but a declaration that God is a faithful provider for those who put him first.",ext:"The Greek word for 'seek' (ζητεῖτε) is present imperative — keep on seeking, continuously. This is not a one-time decision but a daily orientation.",ewLink:"https://enduringword.com/bible-commentary/matthew-6/",xrefs:[{ref:"Psalm 37:4",txt:"Delight yourself in the Lord, and he will give you the desires of your heart."},{ref:"1 Kings 3:13",txt:"I give you also what you have not asked, both riches and honor."}]}],
+"Matthew-11-28":[{src:"Enduring Word · Matthew 11:28",body:"Come to me — the most universal invitation in the Gospels. All who labor and are heavy laden — the exhaustion of religious performance, guilt, and the weight of life. I will give you rest — not a program but a Person.",ext:"The word 'rest' (ἀνάπαυσιν) means refreshment and relief. In the OT this rest is what God gives in the Promised Land. Jesus offers himself as the true Promised Land.",ewLink:"https://enduringword.com/bible-commentary/matthew-11/",xrefs:[{ref:"Isaiah 55:1",txt:"Come, everyone who thirsts, come to the waters."},{ref:"John 7:37",txt:"If anyone thirsts, let him come to me and drink."}]}],
+"Matthew-16-16":[{src:"Enduring Word · Matthew 16:16",body:"You are the Christ, the Son of the living God — Peter's confession is the cornerstone of Christian faith. Not a rabbi, not a prophet, but the Messiah and the divine Son. On this rock Jesus builds his church — the rock being this confession itself.",ewLink:"https://enduringword.com/bible-commentary/matthew-16/",xrefs:[{ref:"1 Corinthians 3:11",txt:"No one can lay a foundation other than that which is laid, which is Jesus Christ."},{ref:"1 John 4:15",txt:"Whoever confesses that Jesus is the Son of God, God abides in him."}]}],
+"Matthew-28-19":[{src:"Enduring Word · Matthew 28:19",body:"All authority has been given to me — the Great Commission flows from the total sovereignty of the risen Christ. Go therefore — because of his authority, not our ability. Make disciples of all nations — the scope is universal.",ext:"Baptizing and teaching are the marks of disciple-making. The name (singular) of Father, Son, and Holy Spirit reveals one God in three persons — the foundational Trinitarian text.",ewLink:"https://enduringword.com/bible-commentary/matthew-28/",xrefs:[{ref:"Acts 1:8",txt:"You will be my witnesses to the ends of the earth."},{ref:"Daniel 7:14",txt:"To him was given dominion and glory and a kingdom over all peoples."}]}],
+"Matthew-28-20":[{src:"Enduring Word · Matthew 28:20",body:"I am with you always — the promise that closes the first Gospel. The presence of the risen Christ replaces the physical presence of the earthly Jesus. To the end of the age — not merely for a generation but until history's conclusion.",ewLink:"https://enduringword.com/bible-commentary/matthew-28/",xrefs:[{ref:"Hebrews 13:5",txt:"I will never leave you nor forsake you."},{ref:"John 14:16",txt:"He will give you another Helper, to be with you forever."}]}],
+"John-10-10":[{src:"Enduring Word · John 10:10",body:"The thief comes to steal, kill, and destroy — Jesus contrasts himself with false leaders who exploit the flock. I came that they may have life and have it abundantly — not mere existence but the fullness of life in God.",ext:"The word 'abundantly' (περισσόν) means beyond what is expected or necessary. This is not primarily about material prosperity but the overflowing spiritual vitality that comes from union with Christ.",ewLink:"https://enduringword.com/bible-commentary/john-10/",xrefs:[{ref:"John 17:3",txt:"This is eternal life, that they know you the only true God."},{ref:"Psalm 16:11",txt:"In your presence there is fullness of joy; at your right hand are pleasures forevermore."}]}],
+"John-14-1":[{src:"Enduring Word · John 14:1",body:"Let not your hearts be troubled — spoken hours before the crucifixion, to disciples about to face the worst night of their lives. You believe in God; believe also in me — the command to anchor faith not in circumstances but in the Person of Christ.",ewLink:"https://enduringword.com/bible-commentary/john-14/",xrefs:[{ref:"Philippians 4:7",txt:"The peace of God, which surpasses all understanding, will guard your hearts."},{ref:"Isaiah 26:3",txt:"You keep him in perfect peace whose mind is stayed on you."}]}],
+"John-14-27":[{src:"Enduring Word · John 14:27",body:"Peace I leave with you — Christ bequeaths his own peace as a legacy. Not as the world gives — worldly peace is absence of conflict; Christ's peace is the presence of God in the middle of conflict. Do not let your hearts be troubled or afraid.",ewLink:"https://enduringword.com/bible-commentary/john-14/",xrefs:[{ref:"Romans 5:1",txt:"We have peace with God through our Lord Jesus Christ."},{ref:"Colossians 3:15",txt:"Let the peace of Christ rule in your hearts."}]}],
+"John-15-5":[{src:"Enduring Word · John 15:5",body:"I am the vine; you are the branches — the believer's relationship to Christ is not cooperation but organic union. Apart from me you can do nothing — not merely less, but nothing of eternal value. Fruitfulness flows from abiding, not striving.",ext:"The word 'abide' (μένετε) appears ten times in John 15. It means to remain, to continue, to make one's home in. This is the secret of Christian living: staying in Jesus.",ewLink:"https://enduringword.com/bible-commentary/john-15/",xrefs:[{ref:"Galatians 2:20",txt:"It is no longer I who live, but Christ who lives in me."},{ref:"Philippians 4:13",txt:"I can do all things through him who strengthens me."}]}],
+"John-16-33":[{src:"Enduring Word · John 16:33",body:"In me you may have peace — not through the removal of trouble but through the presence of Christ in the middle of it. In the world you will have tribulation — not might, but will. Take heart; I have overcome the world — past tense, completed victory.",ewLink:"https://enduringword.com/bible-commentary/john-16/",xrefs:[{ref:"1 John 5:4",txt:"Everyone who has been born of God overcomes the world."},{ref:"Romans 8:37",txt:"In all these things we are more than conquerors through him who loved us."}]}],
+"Acts-1-8":[{src:"Enduring Word · Acts 1:8",body:"You will receive power — δύναμιν (dynamis), the root of 'dynamite.' Not a feeling but the enabling presence of the Spirit. The geographical progression — Jerusalem to Judea to Samaria to the ends of the earth — is both historical and missiological.",ewLink:"https://enduringword.com/bible-commentary/acts-1/",xrefs:[{ref:"Luke 24:49",txt:"Stay in the city until you are clothed with power from on high."},{ref:"Isaiah 43:10",txt:"You are my witnesses, declares the Lord."}]}],
+"Acts-2-38":[{src:"Enduring Word · Acts 2:38",body:"Repent and be baptized — two commands, two gifts: forgiveness of sins and the gift of the Holy Spirit. Peter's Pentecost answer to 'what shall we do?' Repentance (μετανοεῖτε) means a complete change of mind and direction.",ewLink:"https://enduringword.com/bible-commentary/acts-2/",xrefs:[{ref:"Romans 10:9",txt:"If you confess with your mouth that Jesus is Lord and believe in your heart, you will be saved."},{ref:"Galatians 3:14",txt:"So that we might receive the promised Spirit through faith."}]}],
+"Romans-1-16":[{src:"Enduring Word · Romans 1:16",body:"I am not ashamed of the gospel — Paul's declaration in the capital of the empire. It is the power of God for salvation — δύναμις θεοῦ, God's own power, not human persuasion. For everyone who believes — the universality of the offer.",ext:"Paul has just described his eagerness to preach in Rome. He is not ashamed because the gospel is not a philosophical option but the power of God unleashed in history.",ewLink:"https://enduringword.com/bible-commentary/romans-1/",xrefs:[{ref:"1 Corinthians 1:18",txt:"The word of the cross is folly to those who are perishing, but to us who are being saved it is the power of God."},{ref:"Mark 8:38",txt:"Whoever is ashamed of me and of my words, of him will the Son of Man also be ashamed."}]}],
+"Romans-3-23":[{src:"Enduring Word · Romans 3:23",body:"All have sinned — πάντες ἥμαρτον, aorist: a completed universal act. And fall short — present tense: continuously, habitually lacking the glory of God. The diagnosis is total and universal before the remedy of verse 24.",ewLink:"https://enduringword.com/bible-commentary/romans-3/",xrefs:[{ref:"Romans 3:10",txt:"None is righteous, no, not one."},{ref:"Isaiah 53:6",txt:"All we like sheep have gone astray; we have turned — every one — to his own way."}]}],
+"Romans-3-24":[{src:"Enduring Word · Romans 3:24",body:"Justified freely by his grace — δωρεὰν means as a free gift, gratis. This is the opposite of wages. Through the redemption in Christ Jesus — ἀπολύτρωσις means liberation through ransom payment.",ewLink:"https://enduringword.com/bible-commentary/romans-3/",xrefs:[{ref:"Ephesians 2:8",txt:"By grace you have been saved through faith — and this is not your own doing; it is the gift of God."},{ref:"Titus 3:5",txt:"He saved us, not because of works done by us in righteousness."}]}],
+"Romans-5-1":[{src:"Enduring Word · Romans 5:1",body:"Therefore, since we have been justified by faith, we have peace with God — the logical conclusion of chapters 1–4. This peace is not a feeling; it is the objective removal of enmity. Through our Lord Jesus Christ — he is the peace treaty.",ewLink:"https://enduringword.com/bible-commentary/romans-5/",xrefs:[{ref:"Ephesians 2:14",txt:"He himself is our peace, who has made us both one."},{ref:"Colossians 1:20",txt:"Making peace by the blood of his cross."}]}],
+"Romans-5-8":[{src:"Enduring Word · Romans 5:8",body:"God demonstrates his love — not merely declares it but proves it historically and objectively at the cross. While we were still sinners — at our worst, not our best. Christ died for us — in our place, as our substitute.",ext:"This is the heart of Christianity: the love of God is not a warm feeling but an act in history. The cross is God's own demonstration, forever settled, never in doubt.",ewLink:"https://enduringword.com/bible-commentary/romans-5/",xrefs:[{ref:"John 15:13",txt:"Greater love has no one than this, that someone lay down his life for his friends."},{ref:"1 John 4:10",txt:"Not that we have loved God but that he loved us and sent his Son to be the propitiation for our sins."}]}],
+"Romans-6-23":[{src:"Enduring Word · Romans 6:23",body:"The wages of sin is death — wages are what you earn; death is what sin earns. But the free gift of God is eternal life — gift (χάρισμα) stands in deliberate contrast to wages. You don't earn a gift; you receive it.",ewLink:"https://enduringword.com/bible-commentary/romans-6/",xrefs:[{ref:"Ezekiel 18:4",txt:"The soul who sins shall die."},{ref:"John 3:16",txt:"Whoever believes in him should not perish but have eternal life."}]}],
+"Romans-8-2":[{src:"Enduring Word · Romans 8:2",body:"The law of the Spirit of life has set you free from the law of sin and death — two competing principles, two competing powers. The Spirit's law is more powerful than sin's law. Freedom is not absence of law but living under a better one.",ewLink:"https://enduringword.com/bible-commentary/romans-8/",xrefs:[{ref:"Galatians 5:1",txt:"For freedom Christ has set us free."},{ref:"John 8:36",txt:"If the Son sets you free, you will be free indeed."}]}],
+"Romans-8-37":[{src:"Enduring Word · Romans 8:37",body:"More than conquerors — ὑπερνικῶμεν, hyper-conquerors. Not barely surviving but overwhelmingly victorious. Through him who loved us — the victory is not ours independently but through union with the Victor.",ewLink:"https://enduringword.com/bible-commentary/romans-8/",xrefs:[{ref:"1 John 5:4",txt:"Everyone who has been born of God overcomes the world."},{ref:"2 Corinthians 2:14",txt:"Thanks be to God who in Christ always leads us in triumphal procession."}]}],
+"Romans-8-38":[{src:"Enduring Word · Romans 8:38",body:"Nothing — Paul lists ten categories exhaustively. Neither death nor life — the ultimate extremes. Neither angels nor rulers — no spiritual power. Neither height nor depth — no dimension of the cosmos. Nothing shall separate us from the love of God.",ext:"This is the great doxological conclusion of Romans 1–8. Every possible threat is named and dismissed. The love of God in Christ is the unshakeable foundation of the believer's life.",ewLink:"https://enduringword.com/bible-commentary/romans-8/",xrefs:[{ref:"Psalm 139:7",txt:"Where shall I flee from your Spirit? Where shall I flee from your presence?"},{ref:"Hebrews 13:5",txt:"I will never leave you nor forsake you."}]}],
+"Romans-10-9":[{src:"Enduring Word · Romans 10:9",body:"If you confess with your mouth — public, verbal declaration. And believe in your heart — internal, personal conviction. That God raised him from the dead — the resurrection is the heart of saving faith. You will be saved — the promise is certain.",ewLink:"https://enduringword.com/bible-commentary/romans-10/",xrefs:[{ref:"Acts 2:38",txt:"Repent and be baptized every one of you in the name of Jesus Christ for the forgiveness of your sins."},{ref:"John 11:25",txt:"I am the resurrection and the life. Whoever believes in me, though he die, yet shall he live."}]}],
+"Romans-12-1":[{src:"Enduring Word · Romans 12:1",body:"I appeal by the mercies of God — the foundation of Christian ethics is grace received, not law imposed. Present your bodies as a living sacrifice — worship is not only Sunday gatherings but the offering of your entire life.",ext:"The 'therefore' of Romans 12:1 connects ethics to doctrine. Chapters 1–11 are the mercies of God. Chapters 12–16 are the response. Christian obedience flows from gratitude, not fear.",ewLink:"https://enduringword.com/bible-commentary/romans-12/",xrefs:[{ref:"1 Peter 2:5",txt:"You yourselves like living stones are being built up as a spiritual house."},{ref:"Hebrews 13:15",txt:"Through him let us continually offer up a sacrifice of praise to God."}]}],
+"Romans-12-2":[{src:"Enduring Word · Romans 12:2",body:"Do not be conformed — μὴ συσχηματίζεσθε means stop being pressed into the mold of the age. But be transformed — μεταμορφοῦσθε, from which we get 'metamorphosis.' The renewal of your mind is the mechanism of transformation.",ewLink:"https://enduringword.com/bible-commentary/romans-12/",xrefs:[{ref:"Ephesians 4:23",txt:"Be renewed in the spirit of your minds."},{ref:"Colossians 3:10",txt:"Put on the new self, which is being renewed in knowledge after the image of its creator."}]}],
+"1 Corinthians-1-18":[{src:"Enduring Word · 1 Corinthians 1:18",body:"The word of the cross is folly to those perishing — the world's wisdom cannot process crucifixion as divine power. But to us who are being saved it is the power of God — the gospel is not argued into hearts but received by faith.",ewLink:"https://enduringword.com/bible-commentary/1-corinthians-1/",xrefs:[{ref:"Romans 1:16",txt:"It is the power of God for salvation to everyone who believes."},{ref:"Isaiah 29:14",txt:"The wisdom of their wise men shall perish."}]}],
+"1 Corinthians-13-4":[{src:"Enduring Word · 1 Corinthians 13:4",body:"Love is patient — μακροθυμεῖ means suffering long, not snapping under provocation. Kind — active goodness, not passive tolerance. Does not envy — love does not want what belongs to another. Does not boast — love does not seek admiration.",ewLink:"https://enduringword.com/bible-commentary/1-corinthians-13/",xrefs:[{ref:"Colossians 3:14",txt:"Put on love, which binds everything together in perfect harmony."},{ref:"1 John 4:8",txt:"Anyone who does not love does not know God, because God is love."}]}],
+"1 Corinthians-13-13":[{src:"Enduring Word · 1 Corinthians 13:13",body:"Faith, hope, and love abide — these three eternal virtues outlast the spiritual gifts of 1 Corinthians 12. But the greatest of these is love — because love is the nature of God himself, and the greatest gift reflects the Giver most fully.",ewLink:"https://enduringword.com/bible-commentary/1-corinthians-13/",xrefs:[{ref:"1 John 4:8",txt:"God is love."},{ref:"Romans 5:5",txt:"God's love has been poured into our hearts through the Holy Spirit."}]}],
+"1 Corinthians-15-3":[{src:"Enduring Word · 1 Corinthians 15:3",body:"Of first importance — Paul signals the non-negotiable core. That Christ died for our sins — substitution. In accordance with the Scriptures — fulfillment. Was buried — death verified. Was raised on the third day — the historical resurrection.",ewLink:"https://enduringword.com/bible-commentary/1-corinthians-15/",xrefs:[{ref:"Isaiah 53:5",txt:"He was pierced for our transgressions; he was crushed for our iniquities."},{ref:"Psalm 16:10",txt:"You will not abandon my soul to Sheol, or let your holy one see corruption."}]}],
+"1 Corinthians-15-55":[{src:"Enduring Word · 1 Corinthians 15:55",body:"O death, where is your victory? O death, where is your sting? — Paul quotes Hosea 13:14 as a taunt over the defeated enemy. The resurrection turns death from a threat into a doorway. The sting of death is sin, and Christ absorbed it.",ewLink:"https://enduringword.com/bible-commentary/1-corinthians-15/",xrefs:[{ref:"Isaiah 25:8",txt:"He will swallow up death forever."},{ref:"Hosea 13:14",txt:"O Death, where are your plagues? O Sheol, where is your sting?"}]}],
+"2 Corinthians-5-17":[{src:"Enduring Word · 2 Corinthians 5:17",body:"If anyone is in Christ — the condition is union with Christ, not moral performance. He is a new creation — κτίσις, a new order of existence. The old has passed away; behold, the new has come — the resurrection age has broken into history in this person.",ext:"This is Paul's most succinct statement of regeneration. The same power that raised Jesus creates a new person. Not renovation but re-creation.",ewLink:"https://enduringword.com/bible-commentary/2-corinthians-5/",xrefs:[{ref:"Galatians 6:15",txt:"Neither circumcision nor uncircumcision counts for anything, but a new creation."},{ref:"Isaiah 43:18-19",txt:"Remember not the former things — behold, I am doing a new thing."}]}],
+"2 Corinthians-5-21":[{src:"Enduring Word · 2 Corinthians 5:21",body:"He made him to be sin who knew no sin — the great exchange. Christ took our moral guilt; we receive his righteous standing. So that in him we might become the righteousness of God — not merely forgiven but positively righteous in God's sight.",ext:"This is the doctrine of imputation: our sin imputed to Christ, his righteousness imputed to us. It is not that God pretends we are righteous but that he declares us righteous in Christ.",ewLink:"https://enduringword.com/bible-commentary/2-corinthians-5/",xrefs:[{ref:"Romans 8:3",txt:"God, sending his own Son in the likeness of sinful flesh, condemned sin in the flesh."},{ref:"1 Peter 2:24",txt:"He himself bore our sins in his body on the tree."}]}],
+"2 Corinthians-12-9":[{src:"Enduring Word · 2 Corinthians 12:9",body:"My grace is sufficient for you — not 'will be' but is, present tense, always adequate. My power is made perfect in weakness — God's power operates most visibly when human resources are exhausted. Paul's thorn was God's platform.",ext:"Paul asked three times for the thorn to be removed. God's answer was not removal but grace for endurance. This is often God's better answer — not deliverance from the trial but strength within it.",ewLink:"https://enduringword.com/bible-commentary/2-corinthians-12/",xrefs:[{ref:"Philippians 4:13",txt:"I can do all things through him who strengthens me."},{ref:"Psalm 73:26",txt:"My flesh and my heart may fail, but God is the strength of my heart."}]}],
+"Galatians-2-20":[{src:"Enduring Word · Galatians 2:20",body:"I have been crucified with Christ — past tense, completed. It is no longer I who live — the old self is finished. But Christ who lives in me — the new life is the indwelling of the risen Christ himself.",ext:"This verse is the personal testimony of union with Christ. Co-crucified with Christ, co-risen with Christ, co-living in Christ. The Christian life is not imitation of Christ but participation in Christ.",ewLink:"https://enduringword.com/bible-commentary/galatians-2/",xrefs:[{ref:"Romans 6:6",txt:"Our old self was crucified with him."},{ref:"Colossians 3:3",txt:"You have died, and your life is hidden with Christ in God."}]}],
+"Galatians-5-22":[{src:"Enduring Word · Galatians 5:22",body:"The fruit of the Spirit — singular, not fruits. It is one fruit with nine qualities, all growing from the same root. Love is first because it is the summary of all the others — joy, peace, patience, kindness, goodness, faithfulness, gentleness, self-control.",ewLink:"https://enduringword.com/bible-commentary/galatians-5/",xrefs:[{ref:"John 15:5",txt:"Apart from me you can do nothing."},{ref:"Ephesians 5:9",txt:"The fruit of light is found in all that is good and right and true."}]}],
+"Galatians-5-1":[{src:"Enduring Word · Galatians 5:1",body:"For freedom Christ has set us free — the redundancy is emphatic: free-freedom-freed. The Christian is liberated from the law as a system of earning. Do not submit again to a yoke of slavery — legalism is re-enslavement.",ewLink:"https://enduringword.com/bible-commentary/galatians-5/",xrefs:[{ref:"Romans 8:2",txt:"The law of the Spirit of life has set you free in Christ Jesus."},{ref:"John 8:36",txt:"If the Son sets you free, you will be free indeed."}]}],
+"Ephesians-1-3":[{src:"Enduring Word · Ephesians 1:3",body:"Blessed be the God who has blessed us with every spiritual blessing — every blessing, not some. In the heavenly places — the blessings are already ours positionally in the spiritual realm. In Christ — the condition and source of all blessing.",ewLink:"https://enduringword.com/bible-commentary/ephesians-1/",xrefs:[{ref:"2 Peter 1:3",txt:"His divine power has granted us all things that pertain to life and godliness."},{ref:"Colossians 2:10",txt:"You have been filled in him."}]}],
+"Ephesians-2-8":[{src:"Enduring Word · Ephesians 2:8",body:"By grace you have been saved — σεσῳσμένοι, perfect passive: you stand in a state of having been saved by an act outside you. Through faith — faith is the channel, not the cause. And this is not your own doing — even the faith is a gift.",ext:"The grammar is decisive: it is not 'this faith is not your own doing' but 'this salvation' — the entire package of grace and faith and salvation is the gift of God. Human pride has nowhere to stand.",ewLink:"https://enduringword.com/bible-commentary/ephesians-2/",xrefs:[{ref:"Romans 3:24",txt:"Justified by his grace as a gift."},{ref:"Titus 3:5",txt:"He saved us, not because of works done by us in righteousness."}]}],
+"Ephesians-2-10":[{src:"Enduring Word · Ephesians 2:10",body:"We are his workmanship — ποίημα, his masterpiece, his work of art. Created in Christ Jesus for good works — not saved by good works but saved unto them. Prepared beforehand — God planned the work and created the worker.",ewLink:"https://enduringword.com/bible-commentary/ephesians-2/",xrefs:[{ref:"Titus 2:14",txt:"A people for his own possession who are zealous for good works."},{ref:"Colossians 1:10",txt:"Walk in a manner worthy of the Lord, bearing fruit in every good work."}]}],
+"Ephesians-3-20":[{src:"Enduring Word · Ephesians 3:20",body:"Able to do far more abundantly than all we ask or think — four layers of excess: more, abundantly more, far more abundantly, far more abundantly than all. The measure is not our imagination but God's power at work within us.",ewLink:"https://enduringword.com/bible-commentary/ephesians-3/",xrefs:[{ref:"Luke 1:37",txt:"Nothing will be impossible with God."},{ref:"Romans 4:21",txt:"Fully convinced that God was able to do what he had promised."}]}],
+"Ephesians-4-32":[{src:"Enduring Word · Ephesians 4:32",body:"Be kind to one another, tenderhearted — the character of God demonstrated in community. Forgiving one another as God in Christ forgave you — the standard of forgiveness is not your feelings but God's action toward you in Christ.",ewLink:"https://enduringword.com/bible-commentary/ephesians-4/",xrefs:[{ref:"Colossians 3:13",txt:"Forgiving each other; as the Lord has forgiven you, so you also must forgive."},{ref:"Matthew 18:21",txt:"Lord, how often will my brother sin against me, and I forgive him?"}]}],
+"Ephesians-6-11":[{src:"Enduring Word · Ephesians 6:11",body:"Put on the whole armor of God — not partial armor but the full equipment. That you may be able to stand against the schemes of the devil — the Christian life is a conflict, not a cruise. The armor is defensive and offensive.",ewLink:"https://enduringword.com/bible-commentary/ephesians-6/",xrefs:[{ref:"1 Peter 5:8",txt:"Your adversary the devil prowls around like a roaring lion."},{ref:"Romans 13:12",txt:"Put on the armor of light."}]}],
+"Philippians-1-6":[{src:"Enduring Word · Philippians 1:6",body:"He who began a good work in you will bring it to completion — the Author of salvation is also its Finisher. Until the day of Jesus Christ — the guarantee extends to the end. God does not start projects he does not finish.",ewLink:"https://enduringword.com/bible-commentary/philippians-1/",xrefs:[{ref:"Romans 8:30",txt:"Those whom he predestined he also called, justified, and glorified."},{ref:"John 10:28",txt:"I give them eternal life, and they will never perish."}]}],
+"Philippians-2-5":[{src:"Enduring Word · Philippians 2:5",body:"Have this mind among yourselves which is yours in Christ Jesus — the call to imitate Christ's humility. The great Christological hymn of 2:6-11 follows, grounding the ethical command in the theological reality.",ewLink:"https://enduringword.com/bible-commentary/philippians-2/",xrefs:[{ref:"Romans 15:3",txt:"Christ did not please himself."},{ref:"1 Peter 2:21",txt:"Christ suffered for you, leaving you an example."}]}],
+"Philippians-2-9":[{src:"Enduring Word · Philippians 2:9",body:"Therefore God has highly exalted him — because of the Son's voluntary humiliation, the Father exalts him to the highest place. The name above every name — the exaltation is the reversal of the humiliation, and more.",ewLink:"https://enduringword.com/bible-commentary/philippians-2/",xrefs:[{ref:"Acts 2:33",txt:"Being exalted at the right hand of God."},{ref:"Hebrews 1:4",txt:"Having become as much superior to angels as the name he has inherited is more excellent than theirs."}]}],
+"Philippians-4-7":[{src:"Enduring Word · Philippians 4:7",body:"The peace of God which surpasses all understanding — this peace is not comprehensible to reason. It does not come from understanding your circumstances. Will guard your hearts and minds — military language: the peace of God stands sentinel.",ewLink:"https://enduringword.com/bible-commentary/philippians-4/",xrefs:[{ref:"John 14:27",txt:"Peace I leave with you; my peace I give to you."},{ref:"Isaiah 26:3",txt:"You keep him in perfect peace whose mind is stayed on you."}]}],
+"Colossians-1-15":[{src:"Enduring Word · Colossians 1:15",body:"He is the image of the invisible God — εἰκών, the exact representation. The firstborn over all creation — not the first thing created but the heir and sovereign over all creation. Prōtotokos denotes rank and preeminence, not origin.",ewLink:"https://enduringword.com/bible-commentary/colossians-1/",xrefs:[{ref:"Hebrews 1:3",txt:"He is the radiance of the glory of God and the exact imprint of his nature."},{ref:"John 1:14",txt:"The Word became flesh and dwelt among us."}]}],
+"Colossians-1-17":[{src:"Enduring Word · Colossians 1:17",body:"He is before all things — his pre-existence, not as a creature but as Creator. And in him all things hold together — συνέστηκεν, present tense: right now, Christ actively sustains the coherence of the cosmos.",ewLink:"https://enduringword.com/bible-commentary/colossians-1/",xrefs:[{ref:"John 1:3",txt:"All things were made through him, and without him was not any thing made."},{ref:"Hebrews 1:3",txt:"He upholds the universe by the word of his power."}]}],
+"Colossians-3-2":[{src:"Enduring Word · Colossians 3:2",body:"Set your minds on things that are above — the command to orient thinking toward the eternal, the true, the holy. Not on things that are on earth — not a call to neglect earthly responsibilities but to prioritize eternal perspective.",ewLink:"https://enduringword.com/bible-commentary/colossians-3/",xrefs:[{ref:"Romans 12:2",txt:"Be transformed by the renewal of your mind."},{ref:"Philippians 4:8",txt:"Think about whatever is true, whatever is honorable, whatever is just."}]}],
+"1 Thessalonians-5-16":[{src:"Enduring Word · 1 Thessalonians 5:16",body:"Rejoice always — the shortest verse in most Greek manuscripts but one of the most demanding commands. Pray without ceasing — not constant formal prayer but an attitude of dependence. Give thanks in all circumstances — not for all things but in all things.",ewLink:"https://enduringword.com/bible-commentary/1-thessalonians-5/",xrefs:[{ref:"Philippians 4:4",txt:"Rejoice in the Lord always; again I will say, rejoice."},{ref:"Psalm 118:24",txt:"This is the day that the Lord has made; let us rejoice and be glad in it."}]}],
+"2 Timothy-1-7":[{src:"Enduring Word · 2 Timothy 1:7",body:"God gave us a spirit not of fear but of power and love and self-control — three gifts displacing the one enemy. Fear (δειλίας) is cowardice, not reverent awe. Power, love, and self-discipline are the Spirit's provision for courageous living.",ewLink:"https://enduringword.com/bible-commentary/2-timothy-1/",xrefs:[{ref:"Romans 8:15",txt:"You did not receive the spirit of slavery to fall back into fear."},{ref:"1 John 4:18",txt:"There is no fear in love, but perfect love casts out fear."}]}],
+"Hebrews-4-12":[{src:"Enduring Word · Hebrews 4:12",body:"The word of God is living and active — not a static text but a dynamic agent. Sharper than any two-edged sword — precision surgical instrument. Piercing to the division of soul and spirit — able to diagnose the innermost human condition.",ext:"This verse describes the Bible's power of penetration and discernment. No human psychologist can see as deeply as the Word of God. It lays bare what we hide even from ourselves.",ewLink:"https://enduringword.com/bible-commentary/hebrews-4/",xrefs:[{ref:"Isaiah 55:11",txt:"My word that goes out from my mouth shall not return to me empty."},{ref:"Jeremiah 23:29",txt:"Is not my word like fire, and like a hammer that breaks the rock in pieces?"}]}],
+"Hebrews-4-16":[{src:"Enduring Word · Hebrews 4:16",body:"Let us then with confidence draw near to the throne of grace — the throne that was once the seat of judgment is now accessed with boldness (παρρησίαν), full confidence. That we may receive mercy and find grace to help in time of need.",ewLink:"https://enduringword.com/bible-commentary/hebrews-4/",xrefs:[{ref:"Ephesians 3:12",txt:"In him we have boldness and access with confidence through our faith in him."},{ref:"Romans 5:2",txt:"Through him we have also obtained access by faith into this grace in which we stand."}]}],
+"Hebrews-11-6":[{src:"Enduring Word · Hebrews 11:6",body:"Without faith it is impossible to please God — this is absolute, not relative. For whoever would draw near to God must believe that he exists — bare theism is not enough. And that he rewards those who seek him — faith expects response.",ewLink:"https://enduringword.com/bible-commentary/hebrews-11/",xrefs:[{ref:"Romans 10:17",txt:"Faith comes from hearing, and hearing through the word of Christ."},{ref:"James 1:6",txt:"Ask in faith, with no doubting."}]}],
+"Hebrews-12-1":[{src:"Enduring Word · Hebrews 12:1",body:"Since we are surrounded by so great a cloud of witnesses — the heroes of faith in chapter 11 are watching. Let us lay aside every weight — not just sins but anything that slows. The race metaphor: endurance over sprinting.",ewLink:"https://enduringword.com/bible-commentary/hebrews-12/",xrefs:[{ref:"1 Corinthians 9:24",txt:"Run that you may obtain it."},{ref:"Philippians 3:14",txt:"I press on toward the goal for the prize of the upward call of God in Christ Jesus."}]}],
+"Hebrews-12-2":[{src:"Enduring Word · Hebrews 12:2",body:"Looking to Jesus, the founder and perfecter of our faith — the eyes of faith fix on Christ, not the race itself. Who for the joy set before him endured the cross — the cross was endured because of what lay beyond it.",ewLink:"https://enduringword.com/bible-commentary/hebrews-12/",xrefs:[{ref:"Isaiah 53:11",txt:"Out of the anguish of his soul he shall see and be satisfied."},{ref:"John 16:20",txt:"Your sorrow will turn into joy."}]}],
+"Hebrews-13-8":[{src:"Enduring Word · Hebrews 13:8",body:"Jesus Christ is the same yesterday and today and forever — the immutability of Christ in a context of changing leadership and uncertain times. The same Jesus who healed, taught, died, and rose is equally present and equally powerful today.",ewLink:"https://enduringword.com/bible-commentary/hebrews-13/",xrefs:[{ref:"Malachi 3:6",txt:"I the Lord do not change."},{ref:"Psalm 102:27",txt:"You are the same, and your years have no end."}]}],
+"James-1-2":[{src:"Enduring Word · James 1:2",body:"Count it all joy when you fall into various trials — not if but when. Not because trials are pleasant but because of what they produce. The command is to count, to reckon — a deliberate intellectual and volitional choice, not a feeling.",ewLink:"https://enduringword.com/bible-commentary/james-1/",xrefs:[{ref:"Romans 5:3",txt:"We rejoice in our sufferings, knowing that suffering produces endurance."},{ref:"1 Peter 1:6",txt:"In this you rejoice, though now for a little while you may have to suffer various trials."}]}],
+"James-1-17":[{src:"Enduring Word · James 1:17",body:"Every good gift and every perfect gift is from above — contra the impulse to blame God for trials. God is only the source of good; he is not the author of temptation to evil. The Father of lights in whom there is no shadow of turning.",ewLink:"https://enduringword.com/bible-commentary/james-1/",xrefs:[{ref:"Matthew 7:11",txt:"How much more will your Father who is in heaven give good things to those who ask him!"},{ref:"Numbers 23:19",txt:"God is not man, that he should lie, or a son of man, that he should change his mind."}]}],
+"1 Peter-1-3":[{src:"Enduring Word · 1 Peter 1:3",body:"Blessed be the God who has caused us to be born again to a living hope — the resurrection of Jesus is the ground of the believer's hope. Hope is not wishful thinking but confident expectation based on the empty tomb.",ewLink:"https://enduringword.com/bible-commentary/1-peter-1/",xrefs:[{ref:"John 3:3",txt:"Unless one is born again he cannot see the kingdom of God."},{ref:"Titus 3:5",txt:"He saved us through the washing of regeneration and renewing of the Holy Spirit."}]}],
+"1 Peter-2-9":[{src:"Enduring Word · 1 Peter 2:9",body:"A chosen race, a royal priesthood, a holy nation, a people for his own possession — four OT titles for Israel now applied to the church. That you may proclaim the excellencies of him who called you out of darkness into marvelous light.",ewLink:"https://enduringword.com/bible-commentary/1-peter-2/",xrefs:[{ref:"Exodus 19:6",txt:"You shall be to me a kingdom of priests and a holy nation."},{ref:"Isaiah 43:21",txt:"The people I formed for myself that they might declare my praise."}]}],
+"1 Peter-5-7":[{src:"Enduring Word · 1 Peter 5:7",body:"Casting all your anxieties on him because he cares for you — the word 'cast' (ἐπιρίψαντες) is a single, decisive action. It implies a transfer: put them on him and leave them there. The basis: he cares — personal, tender, ongoing.",ewLink:"https://enduringword.com/bible-commentary/1-peter-5/",xrefs:[{ref:"Psalm 55:22",txt:"Cast your burden on the Lord, and he will sustain you."},{ref:"Matthew 11:28",txt:"Come to me, all who labor and are heavy laden, and I will give you rest."}]}],
+"1 John-1-9":[{src:"Enduring Word · 1 John 1:9",body:"If we confess our sins — homologōmen means to say the same thing, to agree with God about our sin. He is faithful and just — not merely merciful but faithful to his covenant and just because the penalty has been paid. To forgive and to cleanse.",ewLink:"https://enduringword.com/bible-commentary/1-john-1/",xrefs:[{ref:"Psalm 32:5",txt:"I acknowledged my sin to you and did not cover my iniquity."},{ref:"Proverbs 28:13",txt:"Whoever conceals his transgressions will not prosper, but he who confesses and forsakes them will obtain mercy."}]}],
+"1 John-4-8":[{src:"Enduring Word · 1 John 4:8",body:"God is love — not 'God loves' (which would be a description of behavior) but 'God is love' — it is his nature. Love is not merely what God does; it is what God is. The cross is the ultimate self-revelation of this nature.",ewLink:"https://enduringword.com/bible-commentary/1-john-4/",xrefs:[{ref:"John 3:16",txt:"For God so loved the world that he gave his only Son."},{ref:"Romans 5:8",txt:"God shows his love for us in that while we were still sinners, Christ died for us."}]}],
+"1 John-4-18":[{src:"Enduring Word · 1 John 4:18",body:"Perfect love casts out fear — the love of God, fully received and believed, leaves no room for the terror of judgment. Fear involves torment — the anxious anticipation of punishment. The one who fears has not been made perfect in love.",ewLink:"https://enduringword.com/bible-commentary/1-john-4/",xrefs:[{ref:"Romans 8:15",txt:"You did not receive the spirit of slavery to fall back into fear."},{ref:"2 Timothy 1:7",txt:"God gave us a spirit not of fear but of power and love and self-control."}]}],
+"Revelation-3-20":[{src:"Enduring Word · Revelation 3:20",body:"Behold, I stand at the door and knock — spoken to a lukewarm church, not unbelievers. Christ is outside, seeking re-entry. If anyone hears my voice and opens the door — the response is individual: anyone. I will come in and eat with him.",ewLink:"https://enduringword.com/bible-commentary/revelation-3/",xrefs:[{ref:"John 10:3",txt:"He calls his own sheep by name and leads them out."},{ref:"Song of Solomon 5:2",txt:"Open to me, my sister, my love — for my head is wet with dew."}]}],
+"Revelation-21-3":[{src:"Enduring Word · Revelation 21:3",body:"Behold, the dwelling place of God is with man — the grand reversal of the exile. God tabernacles (σκηνώσει) with his people. He will be with them as their God — the covenant promise of Eden and Sinai and the incarnation, finally and fully realized.",ewLink:"https://enduringword.com/bible-commentary/revelation-21/",xrefs:[{ref:"Leviticus 26:12",txt:"I will walk among you and will be your God."},{ref:"John 1:14",txt:"The Word became flesh and dwelt among us."}]}],
+"Revelation-21-4":[{src:"Enduring Word · Revelation 21:4",body:"He will wipe away every tear from their eyes — a tender, personal act of the sovereign God. Death shall be no more, neither mourning nor crying nor pain — not merely removed but abolished. For the former things have passed away.",ext:"This is the great eschatological reversal. Every form of brokenness and grief introduced by the fall — death, mourning, crying, pain — is not merely healed but ended forever.",ewLink:"https://enduringword.com/bible-commentary/revelation-21/",xrefs:[{ref:"Isaiah 25:8",txt:"He will swallow up death forever; the Lord will wipe away tears from all faces."},{ref:"Psalm 30:5",txt:"Weeping may tarry for the night, but joy comes with the morning."}]}],
+
 };
 
 // ── GREEK ──
@@ -857,7 +1306,7 @@ function exportData() {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `world-changers-backup-${new Date().toISOString().split('T')[0]}.json`;
+  a.download = `rhemaly-backup-${new Date().toISOString().split('T')[0]}.json`;
   a.click();
   URL.revokeObjectURL(url);
 }
@@ -875,7 +1324,7 @@ function importData(file) {
       renderAll();
       alert(`Imported ${data.notes?.length||0} notes and ${data.sermons?.length||0} sermons successfully.`);
     } catch(err) {
-      alert('Could not read that file. Make sure it\'s a World Changers backup file.');
+      alert('Could not read that file. Make sure it\'s a Rhemaly backup file.');
     }
   };
   reader.readAsText(file);
@@ -909,7 +1358,8 @@ let S = _loaded ? {
 
 function getV(b,c){if(!NT)return[];const bd=NT[b];if(!bd)return[];return bd[String(c)]||[]}
 function e(s){return String(s).replace(/'/g,"\\'")}
-
+function escapeAttr(s){return String(s).replace(/'/g,"&#39;").replace(/"/g,"&quot;")}
+function escapeHtml(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
 // ── VERSE LINK DETECTION ──
 // Regex to find verse references in notes text
 const VREF_RE = /\b((?:1|2|3)\s*)?([A-Z][a-z]+(?:\s[A-Z][a-z]+)?)\s+(\d+):(\d+)(?:-\d+(?::\d+)?)?\b/g;
@@ -1011,6 +1461,7 @@ function renderScripture(){
             <button class="vabtn" onclick="event.stopPropagation();openGkForVerse(${v.verse})">Gk</button>
             <button class="vabtn" onclick="event.stopPropagation();openHLP(event,${v.verse})">HL</button>
             <button class="vabtn" onclick="event.stopPropagation();openNoteForVerse(${v.verse})">Note</button>
+            <button class="vabtn" onclick="event.stopPropagation();openCommentaryForVerse(${v.verse})">Commentary</button>
             <button class="vabtn" onclick="event.stopPropagation();openWordDefForVerse(event,${v.verse})">Define</button>
           </div>
         </div>`;
@@ -1049,6 +1500,7 @@ function renderRightPanel(){
   else if(S.rpTab==="sermon")renderSermonList();
   else if(S.rpTab==="commentary")renderCommentary();
   else if(S.rpTab==="greek")renderGreek();
+  else if(S.rpTab==="resources")renderResources();
 }
 
 function renderNotes(){
@@ -1118,23 +1570,6 @@ function updateBadge(){
   const ncb=document.getElementById("ncb");if(ncb)ncb.textContent=c+" note"+(c===1?"":"s");
 }
 
-function renderSermonList(){
-  let h=`<div class="slhdr"><span style="font-size:12px;font-weight:700;color:var(--gray700)">Sermon Notes</span><button class="new-s" onclick="openSM(null)">+ New Sermon</button></div>`;
-  if(!S.sermons.length)h+=`<div class="empty-state" style="padding:36px 16px"><div class="es-ico">&#9751;</div><div class="es-ttl">No sermons yet</div><div class="es-sub">Tap "+ New Sermon" to start taking notes this Sunday.</div></div>`;
-  for(const s of S.sermons){
-    h+=`<div class="sc-card" onclick="openSM('${s.id}')">
-      <div class="sc-card-hd"><div class="sc-ttl">${s.title}</div><span class="sc-dpill">${s.date.slice(5).replace("-","/")}</span></div>
-      <div class="sc-preacher">&#127908; ${s.preacher}</div>
-      ${s.scripture?`<div class="sc-scr">&#128214; ${s.scripture}</div>`:""}
-      ${s.series?`<div style="font-size:11px;color:var(--gray400);margin-bottom:7px">Series: ${s.series}</div>`:""}
-      <div class="sc-dots">
-        <span class="sc-dot"></span><span class="sc-dot"></span><span class="sc-dot"></span>
-        <span class="sc-dotlbl">${s.refs?s.refs.length+" refs":""}</span>
-      </div>
-    </div>`;
-  }
-  document.getElementById("rp-sermon").innerHTML=h;
-}
 
 function renderCommentary(){
   const ref=S.verse?`${S.book} ${S.ch}:${S.verse}`:`${S.book} ${S.ch}`;
@@ -1188,6 +1623,379 @@ function renderGreek(){
   let urows=Object.entries(gk.u).map(([k,v])=>`<div class="urow"><div class="uhd"><span>${k}</span><span>${v}</span></div><div class="utrack"><div class="ufill" style="width:${Math.round(v/mx*100)}%"></div></div></div>`).join("");
   h+=`<div class="gkcard"><div style="display:flex;align-items:baseline;gap:8px;margin-bottom:4px"><span class="gknum">${gk.n}</span><span class="gkword">${gk.w}</span></div><div class="gkmeta">${gk.t} · ${gk.p} · ${gk.m}</div><div class="gkdef">${gk.d}</div><div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--gray200)"><div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--gray400);margin-bottom:8px">NT Usage · ${Object.values(gk.u).reduce((a,b)=>a+b,0)} occurrences</div>${urows}</div></div>`;
   document.getElementById("rp-greek").innerHTML=h;
+}
+
+// ── RESOURCES PANEL ──
+function renderResources(){
+  const verseKey=S.verse?`${S.book}-${S.ch}-${S.verse}`:null;
+  const verseObj=S.verse?getV(S.book,S.ch).find(v=>v.verse===S.verse):null;
+  const verseText=verseObj?verseObj.text:"";
+  const ref=S.verse?`${S.book} ${S.ch}:${S.verse}`:`${S.book} ${S.ch}`;
+  const xrefs=verseKey?XREFS[verseKey]:null;
+
+  let h=`<div style="padding:12px 14px 80px">`;
+  // Header
+  h+=`<div style="display:flex;align-items:center;gap:8px;margin-bottom:12px">
+    <span style="font-size:16px">📖</span>
+    <div>
+      <div style="font-size:13px;font-weight:700;color:var(--gray900)">${ref}</div>
+      ${verseText?`<div style="font-family:'Lora',serif;font-size:12px;color:var(--gray500);line-height:1.4;font-style:italic">"${verseText.slice(0,90)}${verseText.length>90?'…':''}"</div>`:'<div style="font-size:12px;color:var(--gray400)">Select a verse to unlock resources</div>'}
+    </div>
+  </div>`;
+
+  // ── SECTION 1: CROSS-REFERENCES ──
+  h+=`<div class="res-section">
+    <button class="res-sec-hdr" onclick="togResSection('xref')">
+      <span>🔗 Cross-References</span>
+      <span class="res-toggle" id="res-tog-xref">▼</span>
+    </button>
+    <div class="res-sec-body" id="res-body-xref">`;
+  if(!S.verse){
+    h+=`<div class="res-empty">Select a verse to see cross-references</div>`;
+  } else if(xrefs&&xrefs.length){
+    h+=xrefs.map(x=>{const sr=e(x.ref);return`
+      <div class="res-xref-item" onclick="navToRefStr('${sr}')" title="Tap to navigate to ${x.ref}">
+        <div class="res-xref-ref">📖 ${x.ref}</div>
+        <div class="res-xref-txt">"${x.txt}"</div>
+      </div>`;}).join('');
+  } else {
+    h+=`<div style="padding:10px 0">
+      <div style="font-size:12px;color:var(--gray400);margin-bottom:10px">No pre-loaded cross-references for this verse.</div>
+      <button class="res-ai-btn res-ai-blue" onclick="loadAIXrefs('${e(ref)}','${e(verseText.slice(0,100))}')">
+        🤖 Find Cross-References with AI
+      </button>
+    </div>`;
+  }
+  h+=`<div id="ai-xref-result-${S.verse||0}" style="margin-top:8px"></div>
+    </div></div>`;
+
+  // ── SECTION 2: ENDURING WORD COMMENTARY ──
+  const ewKey=verseKey;
+  const ewEntries=COMM[ewKey]||null;
+  const ewChapterLink=(()=>{
+    const slug=S.book.toLowerCase().replace(/\s+/g,'-').replace(/(\d)-/g,'$1').replace(/1st-/g,'1-').replace(/2nd-/g,'2-').replace(/3rd-/g,'3-');
+    return `https://enduringword.com/bible-commentary/${slug}-${S.ch}/`;
+  })();
+  h+=`<div class="res-section">
+    <button class="res-sec-hdr" onclick="togResSection('ewcomm')">
+      <span>📘 Enduring Word Commentary</span>
+      <span class="res-toggle" id="res-tog-ewcomm">▲</span>
+    </button>
+    <div class="res-sec-body" id="res-body-ewcomm">`;
+  if(!S.verse){
+    h+=`<div class="res-empty">Select a verse to load Enduring Word commentary</div>`;
+  } else if(ewEntries){
+    for(let i=0;i<ewEntries.length;i++){
+      const en=ewEntries[i];
+      const extB64=en.ext?btoa(unescape(encodeURIComponent(en.ext))):'';
+      h+=`<div style="margin-bottom:12px">
+        <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--blue);margin-bottom:6px">📖 ${en.src||'Enduring Word'}</div>
+        <div style="font-family:'Lora',serif;font-size:14px;line-height:1.7;color:var(--gray800)">${en.body}</div>
+        ${extB64?`<button class="res-refresh-btn" id="ewext-${i}" onclick="togEWExt(${i},'${extB64}')">Read more ↓</button><div id="ewext-body-${i}"></div>`:''}
+        ${en.xrefs&&en.xrefs.length?`<div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--gray100)">${en.xrefs.map(x=>`<div class="res-xref-item" onclick="navToRefStr('${e(x.ref)}')" style="margin-bottom:6px"><div class="res-xref-ref">📖 ${x.ref}</div><div class="res-xref-txt">"${x.txt}"</div></div>`).join('')}</div>`:''}
+        <a href="${en.ewLink||ewChapterLink}" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:10px;font-size:11px;font-weight:700;color:var(--blue);text-decoration:none;padding:6px 12px;border:1.5px solid var(--blue);border-radius:16px;background:var(--blue10)">📘 Full commentary at Enduring Word ↗</a>
+      </div>`;
+    }
+  } else {
+    h+=`<div style="margin-bottom:10px">
+      <div style="font-size:13px;color:var(--gray600);line-height:1.6;margin-bottom:10px">Enduring Word by David Guzik — verse-by-verse, clear and practical exposition of all 27 NT books.</div>
+      <a href="${ewChapterLink}" target="_blank" style="display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:var(--blue);text-decoration:none;padding:8px 14px;border:1.5px solid var(--blue);border-radius:16px;background:var(--blue10)">📘 Read ${S.book} ${S.ch} commentary ↗</a>
+    </div>`;
+  }
+  h+=`</div></div>`;
+
+  // ── SECTION 3: AI VERSE COMMENTARY ──
+  const aiCommKey=`aicomm-${verseKey}`;
+  const cachedComm=S.aiCache?.[aiCommKey];
+  h+=`<div class="res-section">
+    <button class="res-sec-hdr" onclick="togResSection('commentary')">
+      <span>🎓 AI Commentary</span>
+      <span class="res-toggle" id="res-tog-commentary">▼</span>
+    </button>
+    <div class="res-sec-body collapsed" id="res-body-commentary">`;
+  if(!S.verse){
+    h+=`<div class="res-empty">Select a verse to load AI commentary</div>`;
+  } else if(cachedComm){
+    h+=`<div class="res-ai-content">${cachedComm}</div>
+      <button class="res-refresh-btn" onclick="loadAICommentary('${e(ref)}','${e(verseText.slice(0,200))}')">↻ Refresh</button>`;
+  } else {
+    h+=`<div id="ai-comm-placeholder">
+      <div style="font-size:12px;color:var(--gray500);line-height:1.5;margin-bottom:10px">
+        Three-voice commentary: Kingdom Perspective, Historical Context, and Heart Application — powered by AI.
+      </div>
+      <button class="res-ai-btn res-ai-purple" onclick="loadAICommentary('${e(ref)}','${e(verseText.slice(0,200))}')">
+        🎓 Generate AI Commentary
+      </button>
+    </div>
+    <div id="ai-comm-result" style="margin-top:8px"></div>`;
+  }
+  h+=`</div></div>`;
+
+  // ── SECTION 3: WORD STUDY ──
+  h+=`<div class="res-section">
+    <button class="res-sec-hdr" onclick="togResSection('wordstudy')">
+      <span>🔤 Word Study</span>
+      <span class="res-toggle" id="res-tog-wordstudy">▼</span>
+    </button>
+    <div class="res-sec-body collapsed" id="res-body-wordstudy">`;
+  if(!S.verse){
+    h+=`<div class="res-empty">Select a verse to study key words</div>`;
+  } else {
+    h+=`<div style="font-size:12px;color:var(--gray500);line-height:1.5;margin-bottom:10px">
+      Explore the original Greek meaning, etymology, and theological weight of key words in this verse.
+    </div>
+    <button class="res-ai-btn res-ai-amber" onclick="loadWordStudy('${e(ref)}','${e(verseText.slice(0,200))}')">
+      🔤 Study Key Words in AI
+    </button>
+    <div id="ai-word-result" style="margin-top:8px"></div>`;
+  }
+  h+=`</div></div>`;
+
+  // ── SECTION 4: GREEK PANEL ──
+  h+=`<div class="res-section">
+    <button class="res-sec-hdr" onclick="togResSection('greek')">
+      <span>α Greek Study</span>
+      <span class="res-toggle" id="res-tog-greek">▼</span>
+    </button>
+    <div class="res-sec-body collapsed" id="res-body-greek">`;
+  const gk=S.gkWord?GK[S.gkWord]:null;
+  const chips=Object.keys(GK).map(k=>`<button class="gkchip res-gkchip ${k===S.gkWord?"act":""}" onclick="S.gkWord='${k}';renderResources()">${GK[k].w}</button>`).join("");
+  h+=`<div class="gkchips" style="margin-bottom:10px">${chips}</div>`;
+  if(gk){
+    const mx=Math.max(...Object.values(gk.u));
+    let urows=Object.entries(gk.u).map(([k,v])=>`<div class="urow"><div class="uhd"><span>${k}</span><span>${v}</span></div><div class="utrack"><div class="ufill" style="width:${Math.round(v/mx*100)}%"></div></div></div>`).join("");
+    h+=`<div class="gkcard">${gk.n} <strong>${gk.w}</strong><div class="gkmeta">${gk.t} · ${gk.p} · ${gk.m}</div><div class="gkdef">${gk.d}</div><div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--gray200)"><div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--gray400);margin-bottom:8px">NT Usage · ${Object.values(gk.u).reduce((a,b)=>a+b,0)} occurrences</div>${urows}</div></div>`;
+  }
+  h+=`</div></div>`;
+
+  // ── SECTION 5: PROPHETIC TIMELINE ──
+  h+=`<div class="res-section">
+    <button class="res-sec-hdr" onclick="togResSection('prophetic')">
+      <span>🕊️ Prophetic Timeline</span>
+      <span class="res-toggle" id="res-tog-prophetic">▼</span>
+    </button>
+    <div class="res-sec-body collapsed" id="res-body-prophetic">`;
+  if(!S.verse){
+    h+=`<div class="res-empty">Select a verse to see its place in redemptive history</div>`;
+  } else {
+    h+=`<div style="font-size:12px;color:var(--gray500);line-height:1.5;margin-bottom:10px">
+      See where this verse fits in the grand story — from Genesis to Revelation — and how it connects to prophecy and fulfillment.
+    </div>
+    <button class="res-ai-btn res-ai-green" onclick="loadPropheticTimeline('${e(ref)}','${e(verseText.slice(0,200))}')">
+      🕊️ Explore in Redemptive Story
+    </button>
+    <div id="ai-prophetic-result" style="margin-top:8px"></div>`;
+  }
+  h+=`</div></div>`;
+
+  // ── SECTION 6: BOOK OVERVIEW ──
+  h+=`<div class="res-section">
+    <button class="res-sec-hdr" onclick="togResSection('book')">
+      <span>📚 Book Overview: ${S.book}</span>
+      <span class="res-toggle" id="res-tog-book">▼</span>
+    </button>
+    <div class="res-sec-body collapsed" id="res-body-book">
+      <div id="book-overview-content">
+        <div style="font-size:12px;color:var(--gray500);line-height:1.5;margin-bottom:10px">
+          Author, date, audience, theme, and key verses for ${S.book}.
+        </div>
+        <button class="res-ai-btn" style="background:var(--gray100);color:var(--gray700);border:1.5px solid var(--gray200)" onclick="loadBookOverview('${e(S.book)}')">
+          📚 Load Book Overview
+        </button>
+        <div id="ai-book-result" style="margin-top:8px"></div>
+      </div>
+    </div>
+  </div>`;
+
+  h+=`</div>`; // end padding wrapper
+  document.getElementById("rp-resources").innerHTML=h;
+}
+
+function togResSection(id){
+  const body=document.getElementById("res-body-"+id);
+  const tog=document.getElementById("res-tog-"+id);
+  if(!body)return;
+  const collapsed=body.classList.toggle("collapsed");
+  if(tog)tog.textContent=collapsed?"▼":"▲";
+}
+
+function togEWExt(i,b64){
+  const btn=document.getElementById("ewext-"+i);
+  const body=document.getElementById("ewext-body-"+i);
+  if(!body||!btn)return;
+  if(body.innerHTML){body.innerHTML='';btn.textContent='Read more ↓';}
+  else{body.innerHTML=`<div style="font-family:'Lora',serif;font-size:13px;line-height:1.7;color:var(--gray700);margin-top:8px;padding-top:8px;border-top:1px dashed var(--gray200)">${decodeURIComponent(escape(atob(b64)))}</div>`;btn.textContent='Show less ↑';}
+}
+
+async function loadAIXrefs(ref,verseText){
+  const el=document.getElementById(`ai-xref-result-${S.verse||0}`);
+  if(!el)return;
+  el.innerHTML=`<div class="res-ai-loading">⏳ Finding cross-references…</div>`;
+  try{
+    const prompt=`You are a biblical scholar. For this verse: "${ref}" — "${verseText}"
+
+List exactly 4 cross-references. Each should be a different NT or OT passage that deepens understanding.
+
+Format strictly as:
+VERSE: [Book Chapter:Verse]
+TEXT: [quote from that verse, under 20 words]
+
+Repeat for all 4. No other text.`;
+    const response=await callClaude(prompt);
+    const lines=response.split('\n').filter(l=>l.trim());
+    let refs=[];
+    for(let i=0;i<lines.length;i++){
+      if(lines[i].startsWith('VERSE:')&&lines[i+1]?.startsWith('TEXT:')){
+        refs.push({ref:lines[i].replace('VERSE:','').trim(),txt:lines[i+1].replace('TEXT:','').trim()});
+        i++;
+      }
+    }
+    if(!refs.length){el.innerHTML=`<div class="res-empty">Could not parse cross-references.</div>`;return;}
+    el.innerHTML=refs.map(x=>`<div class="res-xref-item" onclick="navToRefStr('${e(x.ref)}')">
+      <div class="res-xref-ref">📖 ${x.ref}</div>
+      <div class="res-xref-txt">"${x.txt}"</div>
+    </div>`).join('');
+  }catch(err){
+    if(err.message==='NO_KEY')el.innerHTML=`<div class="res-ai-key-msg">🔑 Add API key in Sermons tab to use AI features.</div>`;
+    else el.innerHTML=`<div class="res-empty">Error: ${err.message}</div>`;
+  }
+}
+
+async function loadAICommentary(ref,verseText){
+  const el=document.getElementById("ai-comm-result")||document.getElementById("ai-comm-placeholder");
+  const target=document.getElementById("rp-resources").querySelector("#res-body-commentary");
+  if(!target)return;
+  const loadEl=document.createElement("div");loadEl.id="ai-comm-result";loadEl.style.marginTop="8px";
+  const placeholder=document.getElementById("ai-comm-placeholder");
+  if(placeholder){placeholder.innerHTML=`<div class="res-ai-loading">⏳ Generating commentary…</div>`;}
+  try{
+    const prompt=`You are a Bible commentary combining three voices:
+1. KINGDOM PERSPECTIVE (Tony Evans style): practical, bold, Spirit-filled application
+2. SCHOLARLY: original Greek/Hebrew context, historical background (2-3 sentences)
+3. DEVOTIONAL: personal, warm reflection connecting to daily life
+
+Write a commentary for: "${ref}" — "${verseText}"
+
+Format exactly:
+KINGDOM: [2-3 sentences, kingdom-focused, powerful]
+CONTEXT: [2-3 sentences, historical/linguistic background]
+HEART: [2-3 sentences, personal devotional application]
+
+No other text or headers.`;
+    const response=await callClaude(prompt);
+    const parts={KINGDOM:'',CONTEXT:'',HEART:''};
+    let current='';
+    for(const line of response.split('\n')){
+      if(line.startsWith('KINGDOM:'))current='KINGDOM';
+      else if(line.startsWith('CONTEXT:'))current='CONTEXT';
+      else if(line.startsWith('HEART:'))current='HEART';
+      if(current){parts[current]+=(line.replace(/^(KINGDOM|CONTEXT|HEART):/,'').trim()+' ');}
+    }
+    const html=`<div class="res-comm-block res-comm-kingdom"><div class="res-comm-label">👑 Kingdom Perspective</div><div class="res-comm-text">${parts.KINGDOM.trim()}</div></div>
+    <div class="res-comm-block res-comm-context"><div class="res-comm-label">📜 Historical Context</div><div class="res-comm-text">${parts.CONTEXT.trim()}</div></div>
+    <div class="res-comm-block res-comm-heart"><div class="res-comm-label">💙 Heart Application</div><div class="res-comm-text">${parts.HEART.trim()}</div></div>`;
+    if(!S.aiCache)S.aiCache={};
+    S.aiCache[`aicomm-${S.book}-${S.ch}-${S.verse}`]=html;
+    if(target)target.innerHTML=`<div class="res-ai-content">${html}</div><button class="res-refresh-btn" onclick="loadAICommentary('${e(ref)}','${e(verseText.slice(0,200))}')">↻ Refresh</button>`;
+  }catch(err){
+    const msg=err.message==='NO_KEY'?'🔑 Add API key in Sermons tab to use AI features.':`Error: ${err.message}`;
+    if(target)target.innerHTML=`<div class="res-empty">${msg}</div><button class="res-ai-btn res-ai-purple" onclick="loadAICommentary('${e(ref)}','${e(verseText.slice(0,200))}')">🎓 Try Again</button>`;
+  }
+}
+
+async function loadWordStudy(ref,verseText){
+  const el=document.getElementById("ai-word-result");if(!el)return;
+  el.innerHTML=`<div class="res-ai-loading">⏳ Studying key words…</div>`;
+  try{
+    const prompt=`You are a Greek/Hebrew biblical scholar. For this verse: "${ref}" — "${verseText}"
+
+Pick the 2-3 most theologically important words and provide a word study for each.
+
+Format for each word:
+WORD: [English word]
+ORIGINAL: [Greek/Hebrew word + transliteration]
+MEANING: [etymology and deep meaning, 2 sentences]
+USAGE: [how it's used elsewhere in Scripture, 1 sentence]
+
+Separate each word study with ---`;
+    const response=await callClaude(prompt);
+    const studies=response.split('---').filter(s=>s.trim());
+    let html='';
+    for(const study of studies){
+      const word=study.match(/WORD:\s*(.+)/)?.[1]?.trim()||'';
+      const orig=study.match(/ORIGINAL:\s*(.+)/)?.[1]?.trim()||'';
+      const meaning=study.match(/MEANING:\s*(.+)/)?.[1]?.trim()||'';
+      const usage=study.match(/USAGE:\s*(.+)/)?.[1]?.trim()||'';
+      if(word)html+=`<div class="res-word-card"><div class="res-word-title">${word} <span class="res-word-orig">${orig}</span></div><div class="res-word-meaning">${meaning}</div>${usage?`<div class="res-word-usage">📖 ${usage}</div>`:''}</div>`;
+    }
+    el.innerHTML=html||`<div class="res-empty">Could not parse word study.</div>`;
+  }catch(err){
+    el.innerHTML=err.message==='NO_KEY'?`<div class="res-ai-key-msg">🔑 Add API key in Sermons tab.</div>`:`<div class="res-empty">Error: ${err.message}</div>`;
+  }
+}
+
+async function loadPropheticTimeline(ref,verseText){
+  const el=document.getElementById("ai-prophetic-result");if(!el)return;
+  el.innerHTML=`<div class="res-ai-loading">⏳ Tracing redemptive history…</div>`;
+  try{
+    const prompt=`You are a biblical theologian specializing in redemptive history and biblical theology. For this verse: "${ref}" — "${verseText}"
+
+Show how this verse fits in the grand narrative from Genesis to Revelation.
+
+Format:
+CREATION: [1-2 sentences: how this verse connects to creation or the fall]
+COVENANT: [1-2 sentences: OT covenant/prophecy connection]
+CHRIST: [1-2 sentences: how Jesus fulfills or embodies this]
+CONSUMMATION: [1-2 sentences: how this points to the new creation/Revelation]
+
+No other text.`;
+    const response=await callClaude(prompt);
+    const sections=[
+      {key:'CREATION',label:'🌱 Creation & Fall',color:'var(--green)'},
+      {key:'COVENANT',label:'📜 Covenant & Promise',color:'var(--amber)'},
+      {key:'CHRIST',label:'✝️ Fulfillment in Christ',color:'var(--blue)'},
+      {key:'CONSUMMATION',label:'🌟 New Creation',color:'var(--purple)'}
+    ];
+    let html='<div class="res-timeline">';
+    for(const s of sections){
+      const match=response.match(new RegExp(s.key+':\\s*(.+?)(?=\\n[A-Z]+:|$)','s'));
+      const text=match?.[1]?.trim()||'';
+      if(text)html+=`<div class="res-timeline-item"><div class="res-timeline-dot" style="background:${s.color}"></div><div><div class="res-timeline-label" style="color:${s.color}">${s.label}</div><div class="res-timeline-text">${text}</div></div></div>`;
+    }
+    html+='</div>';
+    el.innerHTML=html;
+  }catch(err){
+    el.innerHTML=err.message==='NO_KEY'?`<div class="res-ai-key-msg">🔑 Add API key in Sermons tab.</div>`:`<div class="res-empty">Error: ${err.message}</div>`;
+  }
+}
+
+async function loadBookOverview(book){
+  const el=document.getElementById("ai-book-result");if(!el)return;
+  el.innerHTML=`<div class="res-ai-loading">⏳ Loading book overview…</div>`;
+  try{
+    const prompt=`You are a biblical scholar. Provide a concise book overview for ${book}.
+
+Format exactly:
+AUTHOR: [who wrote it and when]
+AUDIENCE: [original recipients and context]
+THEME: [main theological theme, 1 sentence]
+PURPOSE: [why it was written, 1-2 sentences]
+KEY: [3-4 key verses, comma separated]
+
+No other text.`;
+    const response=await callClaude(prompt);
+    const fields={AUTHOR:'✍️ Author & Date',AUDIENCE:'👥 Original Audience',THEME:'🎯 Central Theme',PURPOSE:'📌 Purpose',KEY:'⭐ Key Verses'};
+    let html=`<div class="res-book-overview">`;
+    for(const [key,label] of Object.entries(fields)){
+      const match=response.match(new RegExp(key+':\\s*(.+?)(?=\\n[A-Z]+:|$)','s'));
+      const text=match?.[1]?.trim()||'';
+      if(text)html+=`<div class="res-book-field"><div class="res-book-label">${label}</div><div class="res-book-text">${text}</div></div>`;
+    }
+    html+=`</div>`;
+    el.innerHTML=html;
+  }catch(err){
+    el.innerHTML=err.message==='NO_KEY'?`<div class="res-ai-key-msg">🔑 Add API key in Sermons tab.</div>`:`<div class="res-empty">Error: ${err.message}</div>`;
+  }
 }
 
 // ── NAVIGATION ──
@@ -1655,34 +2463,55 @@ async function generateAIQuestions() {
   }
   const btn = document.getElementById('ai-q-btn');
   if (btn) btn.disabled = true;
-  setAIOutput(`<div class="ai-loading"><div class="ai-spinner"></div>Generating reflection questions…</div>`);
+  setAIOutput(`<div class="ai-loading"><div class="ai-spinner"></div>Generating reflection questions&#8230;</div>`);
   try {
     const keywords = extractKeywords(ctx.notes);
-    const prompt = `You are a thoughtful spiritual mentor. Based on this sermon, generate exactly 5 deep personal reflection questions.
+    const sermonId = S.editSID || (S.sermons[0] ? S.sermons[0].id : 'current');
+    const journalKey = 'rfl-' + sermonId;
+    const savedJournal = (() => { try { return JSON.parse(localStorage.getItem(journalKey)||'{}'); } catch(e){ return {}; } })();
+
+    const prompt = `You are a spiritual mentor helping someone reflect deeply on a sermon. Based on this sermon, generate exactly 3 personal reflection questions that lead to genuine soul-searching.
 
 Sermon: "${ctx.title}"
 Scripture: ${ctx.scripture || 'not specified'}
-Key themes detected: ${keywords.join(', ')}
-Notes: ${ctx.notes.slice(0, 1500)}
+Key themes: ${keywords.slice(0,6).join(', ')}
+Notes: ${ctx.notes.slice(0, 1200)}
 
-Requirements:
-- Each question should be personal, specific, and spiritually challenging
-- Questions should reference specific themes or phrases from the notes
-- Format: number, period, space, then the question (e.g. "1. How has...")
-- No headers, no intro text, just 5 numbered questions`;
+Format: just number, period, space, then the question. Nothing else.
+1. [question]
+2. [question]
+3. [question]`;
 
     const response = await callClaude(prompt);
     const questions = response.split('\n')
       .map(l => l.trim())
-      .filter(l => l && /^\d+[\.\)]/.test(l));
+      .filter(l => l && /^\d+[\.\)]/.test(l))
+      .slice(0, 3);
 
-    if (!questions.length) throw new Error('No questions returned');
+    if (!questions.length) throw new Error('No questions returned — try again');
 
     let h = `<div class="ai-result-block">
-      <div class="ai-result-lbl" style="color:var(--blue)"><span>&#128161;</span> Reflection Questions</div>`;
-    questions.forEach(q => {
-      h += `<div class="ai-result-item">${q.replace(/^\d+[\.\)]\s*/, '')}</div>`;
+      <div class="ai-result-lbl" style="color:var(--blue)"><span>&#128161;</span> Reflection Questions</div>
+      <div style="font-size:11px;color:var(--gray400);margin-bottom:12px;font-style:italic">Write your thoughts below each question. Tap "Send to Journal" to save as a prayer note.</div>`;
+    questions.forEach((q, i) => {
+      const qText = q.replace(/^\d+[\.\)]\s*/, '');
+      const saved = savedJournal['q'+i] || '';
+      h += `<div style="margin-bottom:14px">
+        <div style="font-size:13px;font-weight:600;color:var(--gray800);line-height:1.5;margin-bottom:6px">${i+1}. ${qText}</div>
+        <textarea
+          id="refl-ta-${i}"
+          placeholder="Your reflection here&#8230;"
+          style="width:100%;min-height:72px;border:1.5px solid var(--gray200);border-radius:10px;padding:10px;font-size:14px;font-family:'Lora',serif;resize:vertical;outline:none;background:var(--blue10);color:var(--gray900);line-height:1.5"
+          oninput="saveReflection('${journalKey}','q${i}',this.value)"
+          onfocus="this.style.borderColor='var(--blue)'"
+          onblur="this.style.borderColor='var(--gray200)'"
+        >${saved.replace(/</g,'&lt;').replace(/>/g,'&gt;')}</textarea>
+      </div>`;
     });
+    h += `<button onclick="sendReflToJournal('${journalKey}')"
+      style="width:100%;padding:10px;background:var(--purple10);color:var(--purple);border:1.5px solid var(--purple);border-radius:20px;font-size:13px;font-weight:700;cursor:pointer;margin-top:4px">
+      &#9999;&#65039; Send to Prayer &amp; Journal
+    </button>`;
     h += `</div>`;
     setAIOutput(h);
   } catch(err) {
@@ -1695,6 +2524,30 @@ Requirements:
   if (btn) btn.disabled = false;
 }
 
+function saveReflection(key, field, value) {
+  try {
+    const d = JSON.parse(localStorage.getItem(key)||'{}');
+    d[field] = value;
+    localStorage.setItem(key, JSON.stringify(d));
+  } catch(e) {}
+}
+
+function sendReflToJournal(key) {
+  try {
+    const saved = JSON.parse(localStorage.getItem(key)||'{}');
+    const entries = Object.values(saved).filter(Boolean);
+    if (!entries.length) { alert('Write some reflections first!'); return; }
+    const text = entries.map((e,i) => `Reflection ${i+1}:\n${e}`).join('\n\n');
+    S.noteType = 'prayer';
+    if (window.innerWidth < 641) mobileShowPanel('notes');
+    else switchRPTab('notes', null);
+    setTimeout(() => {
+      const ta = document.getElementById('note-ta');
+      if (ta) { ta.value = text; updateNWC(); ta.focus(); }
+    }, 250);
+  } catch(e) {}
+}
+
 async function generateAITakeaways() {
   const ctx = getSermonContext();
   if (!ctx.notes) {
@@ -1703,55 +2556,83 @@ async function generateAITakeaways() {
   }
   const btn = document.getElementById('ai-t-btn');
   if (btn) btn.disabled = true;
-  setAIOutput(`<div class="ai-loading"><div class="ai-spinner"></div>Building your weekly plan…</div>`);
+  setAIOutput(`<div class="ai-loading"><div class="ai-spinner"></div>Building your 3 action items...</div>`);
   try {
     const keywords = extractKeywords(ctx.notes);
-    const prompt = `You are a life coach and spiritual mentor. Based on this sermon, create a practical Monday–Friday action plan.
+    const sermonId = S.editSID || (S.sermons[0] ? S.sermons[0].id : 'current');
+    const actionKey = 'actions-' + sermonId;
+
+    const prompt = `You are a direct spiritual life coach. Based on this sermon, give exactly 3 specific real-world action items for this week. Be concrete — not vague. Each action must start with a verb.
 
 Sermon: "${ctx.title}"
-Key themes: ${keywords.join(', ')}
-Notes: ${ctx.notes.slice(0, 1500)}
+Scripture: ${ctx.scripture || 'not specified'}
+Key themes: ${keywords.slice(0,6).join(', ')}
+Notes: ${ctx.notes.slice(0, 1200)}
 ${ctx.apply ? 'Personal commitments: ' + ctx.apply : ''}
 
-Create exactly 5 weekday takeaways (Monday through Friday). Each should:
-- Be a concrete, specific action tied to the sermon content
-- Take 5–30 minutes
-- Build progressively through the week
-- Reference specific phrases or themes from the notes
-
-Format strictly as:
-Monday: [action]
-Tuesday: [action]
-Wednesday: [action]
-Thursday: [action]
-Friday: [action]`;
+Respond ONLY with this format, nothing else:
+ACTION1: [action starting with a verb, 1-2 sentences]
+ACTION2: [action starting with a verb, 1-2 sentences]
+ACTION3: [action starting with a verb, 1-2 sentences]`;
 
     const response = await callClaude(prompt);
-    const days = response.split('\n')
-      .map(l => l.trim())
-      .filter(l => l && /^(Monday|Tuesday|Wednesday|Thursday|Friday)/i.test(l));
+    const actions = [];
+    for (let i = 1; i <= 3; i++) {
+      const match = response.match(new RegExp('ACTION' + i + ':\\s*(.+?)(?=\\nACTION|$)', 's'));
+      if (match) actions.push(match[1].trim().replace(/\n/g,' '));
+    }
+    if (!actions.length) {
+      // Fallback: grab any lines with content
+      response.split('\n').map(l=>l.trim()).filter(l=>l.length>10 && !l.startsWith('ACTION')).slice(0,3).forEach(l=>actions.push(l.replace(/^[\d\.\-\*]+\s*/,'')));
+    }
+    if (!actions.length) throw new Error('Could not parse actions — please try again');
 
-    if (!days.length) throw new Error('No takeaways returned');
+    const completedState = actions.map(() => false);
+    localStorage.setItem(actionKey, JSON.stringify(completedState));
+    localStorage.setItem(actionKey + '-text', JSON.stringify(actions));
+    renderActionItems(actions, completedState, actionKey);
 
-    let h = `<div class="ai-result-block">
-      <div class="ai-result-lbl" style="color:var(--green)"><span>&#127775;</span> This Week's Takeaways</div>`;
-    days.forEach(d => {
-      const [day, ...rest] = d.split(':');
-      h += `<div class="ai-result-item">
-        <div class="ai-result-day">${day.trim()}</div>
-        ${rest.join(':').trim()}
-      </div>`;
-    });
-    h += `</div>`;
-    setAIOutput(h);
   } catch(err) {
     if (err.message === 'NO_KEY') {
       setAIOutput(`<div style="padding:14px;font-size:13px;color:var(--amber);text-align:center">&#128274; Add your Claude API key above to use AI features.</div>`);
     } else {
-      setAIOutput(`<div style="padding:14px;font-size:12px;color:var(--red);text-align:center">&#10060; ${err.message || 'Could not generate takeaways.'}</div>`);
+      setAIOutput(`<div style="padding:14px;font-size:12px;color:var(--red);text-align:center">&#10060; ${err.message || 'Could not generate action items.'}</div>`);
     }
   }
   if (btn) btn.disabled = false;
+}
+
+function renderActionItems(actions, completed, actionKey) {
+  const doneCount = completed.filter(Boolean).length;
+  const allDone = doneCount === 3;
+  let h = `<div class="ai-result-block">
+    <div class="ai-result-lbl" style="color:var(--green)"><span>&#9989;</span> This Week's 3 Action Items</div>
+    <div style="font-size:11px;color:var(--gray400);margin-bottom:12px;font-style:italic">Tap each one to mark it complete. Be intentional this week.</div>`;
+  actions.forEach((action, i) => {
+    const done = completed[i];
+    h += `<div onclick="toggleAction('${actionKey}',${i})" style="display:flex;align-items:flex-start;gap:12px;padding:12px;border-radius:12px;margin-bottom:8px;cursor:pointer;background:${done?'var(--green10)':'var(--gray50)'};border:1.5px solid ${done?'var(--green)':'var(--gray200)'};transition:all .2s">
+      <div style="width:22px;height:22px;border-radius:50%;border:2px solid ${done?'var(--green)':'var(--gray300)'};background:${done?'var(--green)':'white'};display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;font-size:12px;color:white;font-weight:700">${done?'&#10003;':''}</div>
+      <div style="font-size:13px;color:${done?'var(--green)':'var(--gray800)'};line-height:1.5;${done?'text-decoration:line-through;opacity:0.7':''}">${action}</div>
+    </div>`;
+  });
+  if (allDone) h += `<div style="text-align:center;padding:10px 0;font-size:14px;color:var(--green);font-weight:700">&#127881; All 3 completed — well done!</div>`;
+  h += `<div style="margin-top:8px;background:var(--gray100);border-radius:6px;height:5px;overflow:hidden">
+    <div style="height:100%;background:var(--green);width:${Math.round(doneCount/3*100)}%;border-radius:6px;transition:width .4s"></div>
+  </div>
+  <div style="text-align:right;font-size:11px;color:var(--gray500);margin-top:4px">${doneCount} of 3 done</div>`;
+  h += `</div>`;
+  setAIOutput(h);
+}
+
+function toggleAction(actionKey, index) {
+  try {
+    const completed = JSON.parse(localStorage.getItem(actionKey)||'[]');
+    const actions = JSON.parse(localStorage.getItem(actionKey+'-text')||'[]');
+    if (!completed.length || !actions.length) return;
+    completed[index] = !completed[index];
+    localStorage.setItem(actionKey, JSON.stringify(completed));
+    renderActionItems(actions, completed, actionKey);
+  } catch(e) {}
 }
 
 async function generateWeeklyChallenges() { generateAITakeaways(); }
@@ -1774,18 +2655,36 @@ function extractKeywords(text) {
 function openNoteForVerse(verse){
   S.verse=verse;
   renderScripture();
-  updateStatus();
-  // Switch to notes panel and focus textarea
-  if(window.innerWidth<641){mobileShowPanel('notes');}
-  else{switchRPTab('notes',null);}
-  renderNotes();
-  // Auto-focus the textarea after render
+  updateStatus();scheduleSave();
+  if(window.innerWidth<641){
+    mobileShowPanel('notes');
+  } else {
+    switchRPTab('notes',null);
+  }
+  // renderNotes is called by renderRightPanel inside mobileShowPanel/switchRPTab
+  // but force it here to ensure verse is set
   setTimeout(()=>{
+    renderNotes();
     const ta=document.getElementById('note-ta');
-    if(ta){ta.focus();ta.scrollIntoView({behavior:'smooth',block:'nearest'});}
-  },150);
+    if(ta){
+      ta.focus();
+      // On iOS, scroll the textarea into view after keyboard opens
+      setTimeout(()=>ta.scrollIntoView({behavior:'smooth',block:'center'}),350);
+    }
+  },100);
 }
 
+function openCommentaryForVerse(verse){
+  S.verse=verse;
+  renderScripture();
+  updateStatus();scheduleSave();
+  if(window.innerWidth<641){
+    mobileShowPanel('resources');
+  } else {
+    switchRPTab('resources',null);
+  }
+  setTimeout(()=>renderResources(),80);
+}
 function openGkForVerse(verse){
   // Find the verse text and look for Greek word clues
   const vs=getV(S.book,S.ch);
@@ -1893,7 +2792,7 @@ if (!S.bibleVisible) {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
       const kb = Math.round(raw.length / 1024);
-      console.log(`World Changers: loaded ${kb}KB from storage — ${S.notes.length} notes, ${S.sermons.length} sermons`);
+      console.log(`Rhemaly: loaded ${kb}KB from storage — ${S.notes.length} notes, ${S.sermons.length} sermons`);
     }
   } catch(e) {}
 })();
